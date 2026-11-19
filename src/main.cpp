@@ -170,7 +170,7 @@ public:
         std::mt19937 gen(rd());
         std::uniform_int_distribution<int> distrib(-6, 6);
 
-        for (int i = 0; i < 250; i++) {
+        for (int i = 0; i < 2000; i++) {
             GameObject& cube = scene.CreateObject();
             cube.GetComponent<TransformComponent>()->SetPosition(glm::vec3((float)distrib(gen), (float)distrib(gen)/2.0f, (float)distrib(gen)));
             if (i % 3 == 0) {
@@ -183,9 +183,14 @@ public:
                 cube.AddComponent<MeshRenderer>(AssetManager::Get().LoadModel("assets/models/sphere_yellow.gltf"));
             }
             cube.AddComponent<RigidBodyComponent>();
-            cube.GetComponent<RigidBodyComponent>()->SetRestitution(0.98f);
+            cube.GetComponent<RigidBodyComponent>()->SetRestitution(1.0f);
+            //friction removes the sideways part of every angled collision -> balls would settle within seconds
+            //0 makes every contact a ball is in frictionless (contacts combine sqrt(a * b))
+            cube.GetComponent<RigidBodyComponent>()->SetFriction(0.0f);
             cube.GetComponent<RigidBodyComponent>()->AddImpulse(glm::vec3((float)distrib(gen), 0, (float)distrib(gen)) * 0.5f);
-            cube.AddComponent<ColliderComponent>(SHAPE::Sphere);
+            ColliderComponent* collider = cube.AddComponent<ColliderComponent>(SHAPE::Sphere);
+            collider->SetRadius(0.25f);
+            cube.GetComponent<TransformComponent>()->Scale(0.5f);
 
         }
 
@@ -281,20 +286,20 @@ public:
     void Update(float dt) override {
         if (Input::GetMouseButtonDown(0)) {
             //fireball shooting, replaced by a raycast for now
-            //GameObject& ball = scene.CreateObject();
-            //ball.AddComponent<MeshRenderer>(AssetManager::Get().LoadModel("assets/models/fireball.gltf"));
-            //RigidBodyComponent* rb = ball.AddComponent<RigidBodyComponent>();
-            //rb->SetMass(5);
-            //ColliderComponent* c = ball.AddComponent<ColliderComponent>(SHAPE::Sphere);
-            //c->SetRadius(0.15f);
+            GameObject& ball = scene.CreateObject();
+            ball.AddComponent<MeshRenderer>(AssetManager::Get().LoadModel("assets/models/fireball.gltf"));
+            RigidBodyComponent* rb = ball.AddComponent<RigidBodyComponent>();
+            rb->SetMass(5);
+            ColliderComponent* c = ball.AddComponent<ColliderComponent>(SHAPE::Sphere);
+            c->SetRadius(0.15f);
 
-            //TransformComponent* transform = player->GetComponent<TransformComponent>();
-            //rb->AddImpulse(transform->Forward() * (50.0f * rb->GetMass()));
-            //ball.GetComponent<TransformComponent>()->SetPosition(transform->GetPosition() + transform->Forward());
-            //ball.GetComponent<TransformComponent>()->SetSize({ 0.3f,0.3f,0.3f });
+            TransformComponent* transform = player->GetComponent<TransformComponent>();
+            rb->AddImpulse(transform->Forward() * (50.0f * rb->GetMass()));
+            ball.GetComponent<TransformComponent>()->SetPosition(transform->GetPosition() + transform->Forward());
+            ball.GetComponent<TransformComponent>()->SetSize({ 0.3f,0.3f,0.3f });
 
             //ray straight ahead from the player's centre, ignoring the player's own colliders
-            TransformComponent* transform = player->GetComponent<TransformComponent>();
+            /*TransformComponent* transform = player->GetComponent<TransformComponent>();
             RaycastOptions options;
             options.ignore = player;
             RaycastHit hit;
@@ -303,15 +308,14 @@ public:
             }
             else {
                 std::cout << "Ray hit nothing\n";
-            }
+            }*/
         }
     }
 };
 
 int main() {
-    LevelLoader game;
-    //BallDisplay game;
-    //Shooter game;4
+    //LevelLoader game;
+    BallDisplay game;
     Application app = Application(1920, 1080, "GAME");
     app.Run(game);
     return 0;

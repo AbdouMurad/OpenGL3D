@@ -68,6 +68,52 @@ Extending the engine
 - Add new collision shapes: extend `Shape.h`, add a broadphase AABB function and a narrowphase test, then register in `Collision::init()`.
 - Modify or add shaders in `assets/shaders/` and update the renderer to set uniforms as needed.
 
+Performance baseline (before broad phase partitioning)
+
+Measured with the built-in profiler while the broad phase still compares every collider pair every step. Use it as the "before" number when implementing spatial partitioning.
+
+Setup
+
+- Scene: `BallDisplay` in `src/main.cpp`: 2000 spheres (radius 0.5, restitution 1.0, friction 0) in a 15 x 15 m box. Spawn positions come from `std::random_device`, so every run differs slightly; use a fixed seed (`std::mt19937 gen(12345);`) for exact comparisons.
+- Build: Release preset, started without the debugger (Ctrl+F5), windowed 1280x720. Rendering is a small part of this frame, so fullscreen gives about the same physics numbers.
+- Physics: fixed 1/120 s steps, at most 4 steps per frame (`Scene::Update`).
+- Hardware: Intel Core i5-13600KF, NVIDIA GeForce RTX 4060.
+- Date: 2026-11-18, branch `main` at 570e61f plus local changes.
+
+How to measure
+
+1. Build the Release preset and start with Ctrl+F5.
+2. Let it run about 8-10 seconds (press P for a live report every second).
+3. Close normally (Esc or the window's X). The summary prints to the console window. Stopping from Visual Studio skips it.
+4. Profiled sections are the `PROFILE_SCOPE` blocks in `PhysicsWorld::Step` (`Physics/PhysicsWorld.cpp`); the profiler is `Core/Profiler.h/.cpp`.
+
+Result (2000 balls)
+
+```
+=========================== PROFILE SUMMARY ===========================
+run time 7.7 s | 87 frames
+average  11.2 fps | 88.94 ms per frame
+best     84.76 ms (12 fps) | worst 95.50 ms (10 fps)
+
+  section                          total ms   ms/frame  % frame  ms per call  calls/frame
+  Physics: integrate                  107.3      1.233     1.4%        0.308         4.00
+  Physics: broad phase               7299.1     83.898    94.3%       20.974         4.00
+  Physics: narrow phase               139.5      1.604     1.8%        0.401         4.00
+  Physics: solver                      44.0      0.506     0.6%        0.126         4.00
+  Physics: correction + sleep           3.9      0.045     0.1%        0.011         4.00
+=======================================================================
+```
+
+- The broad phase takes about 21 ms per physics step, 94% of the frame. One step has a budget of 8.33 ms at 120 steps per second.
+- `calls/frame` 4.00 means physics is at the steps-per-frame cap: it can't keep up, so the simulation runs in slow motion.
+- Earlier measurement at 1500 balls (standalone physics test, no rendering): 14.55 ms per step, broad phase 13.01 ms. It checked 1,133,265 pairs per step and found 3,841 actually overlapping.
+
+Goals for the new broad phase
+
+- Broad phase well under 1 ms per call at 2000 balls.
+- `calls/frame` below 4 (physics keeps up with real time again).
+- Same pairs as the brute force version (compare the two on the same step; a missing pair means objects pass through each other).
+
 Contributing
 
 Follow the existing coding patterns. Keep changes minimal and run the project to verify there are no regressions. If making physics changes, test stacks and resting contacts and tune solver parameters accordingly.

@@ -15,7 +15,21 @@
     "buildPresets": [
         {
             "name": "build-vs2022-vcpkg",
-            "configurePreset": "vs2022-vcpkg"
+            "displayName": "Debug",
+            "configurePreset": "vs2022-vcpkg",
+            "configuration": "Debug"
+        },
+        {
+            "name": "build-vs2022-vcpkg-release",
+            "displayName": "Release",
+            "configurePreset": "vs2022-vcpkg",
+            "configuration": "Release"
+        },
+        {
+            "name": "build-vs2022-vcpkg-relwithdebinfo",
+            "displayName": "RelWithDebInfo (optimized + debug symbols)",
+            "configurePreset": "vs2022-vcpkg",
+            "configuration": "RelWithDebInfo"
         }
     ]
 }

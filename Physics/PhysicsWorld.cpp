@@ -1,4 +1,5 @@
 #include "PhysicsWorld.h"
+#include "Core/Profiler.h"
 
 #include "Render/DebugRender.h"
 
@@ -725,6 +726,8 @@ void PhysicsWorld::Clear() {
 }
 
 void PhysicsWorld::Step(float dt) {
+	{
+	PROFILE_SCOPE("Physics: integrate");
 	for (RigidBodyComponent* body : bodies) {
 		if (!body->isStatic) {
 			if (body->useGravity)
@@ -743,11 +746,20 @@ void PhysicsWorld::Step(float dt) {
 	}
 	if (triggerBufferSwitch) triggerBuffer2.clear();
 	else triggerBuffer1.clear();
+	}
 
+	{
+	PROFILE_SCOPE("Physics: broad phase");
 	BuildBroad();
 	BroadPhase();
+	}
+	{
+	PROFILE_SCOPE("Physics: narrow phase");
 	DetectContacts(); //the only collision tests this step
+	}
 
+	{
+	PROFILE_SCOPE("Physics: solver");
 	//warm start: begin from last step's pushes, so a stack starts already supported instead of from zero
 	for (Contact& contact : contacts) {
 		WarmStart(contact);
@@ -761,6 +773,10 @@ void PhysicsWorld::Step(float dt) {
 		}
 	}
 	StoreImpulses();
+	}
+
+	{
+	PROFILE_SCOPE("Physics: correction + sleep");
 	//fix leftover overlap once, after velocities are solved
 	for (const Contact& contact : contacts) {
 		CorrectPosition(contact);
@@ -784,6 +800,7 @@ void PhysicsWorld::Step(float dt) {
 	}
 
 	UpdateTrigger();
+	}
 }
 //velocity of a contact point on a body: linear + spin around the centre (spin skipped when it can't rotate)
 static glm::vec3 PointVelocity(const RigidBodyComponent* body, bool rotates, const glm::vec3& r) {

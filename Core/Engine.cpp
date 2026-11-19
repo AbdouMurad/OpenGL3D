@@ -1,4 +1,5 @@
 #include "Engine.h"
+#include "Profiler.h"
 
 Application::Application(int w, int h, std::string n)
 	:	width(w), height(h), name(n) {}
@@ -45,6 +46,7 @@ void Application::Run(Game& game) {
 		Input::Update();
 		window.PollEvents();	
 		if (Input::GetKeyDown(GLFW_KEY_Z)) debugRenderer.ToggleDebug();
+		if (Input::GetKeyDown(GLFW_KEY_P)) Profiler::TogglePrinting();
 		if (Input::GetKeyDown(GLFW_KEY_ESCAPE)) glfwSetWindowShouldClose(window.GetHandler(), GLFW_TRUE);
 		if ((Input::GetKey(GLFW_KEY_LEFT_CONTROL) || Input::GetKey(GLFW_KEY_RIGHT_CONTROL)) && Input::GetKeyDown(GLFW_KEY_R)) {
 			startGame(game);
@@ -63,8 +65,10 @@ void Application::Run(Game& game) {
 		}
 
 		glfwSwapBuffers(window.GetHandler());
+		Profiler::EndFrame(); //frame time = time between these calls, includes the swap
 	}
-	
+	Profiler::PrintSummary(); //whole run, into the console window
+
 	game.Shutdown();
 	shutdown();
 }

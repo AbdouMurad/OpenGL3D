@@ -41,6 +41,8 @@ add_executable(OpenGL3D
     Core/ShaderManager.h
     Core/ShaderManager.cpp
     Core/Scene.cpp
+    Core/Profiler.h
+    Core/Profiler.cpp
     Core/Scene.h
     Core/SceneSerializer.h
     Core/SceneSerializer.cpp
