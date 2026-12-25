@@ -114,6 +114,51 @@ Goals for the new broad phase
 - `calls/frame` below 4 (physics keeps up with real time again).
 - Same pairs as the brute force version (compare the two on the same step; a missing pair means objects pass through each other).
 
+Broad phase comparison: brute force vs sweep and prune
+
+The sweep and prune broad phase sorts colliders by AABB min x, then only compares each one with the colliders that start before it ends on x.
+
+Setup: same scene, build flags and hardware as the baseline above, with two differences: balls have radius 0.25 (as in the current `BallDisplay`) and spawn from a fixed seed (12345). Measured 2026-12-25 from a separate benchmark copy of the project. The ball count was set per run; `BallDisplay` itself currently spawns 1000.
+
+"First version" is the initial sweep, whose z test in `checkOverlapYZ` compared y twice by mistake. "Current" is the code now in `PhysicsWorld::BroadPhase`, with that test corrected and colliders on the same object skipped.
+
+Full game, 2000 balls, windowed 1280x720, one 10 s run each
+
+| | Brute force | Sweep and prune (first version) | Sweep and prune (current) |
+|---|---|---|---|
+| Average fps | 11.2 | 259.2 | 394.7 |
+| Average frame | 89.09 ms | 3.86 ms | 2.53 ms |
+| Worst frame | 96.16 ms | 18.38 ms | 7.40 ms |
+| Broad phase per step | 21.02 ms | 1.15 ms | 1.32 ms |
+| Narrow phase per step | 0.40 ms | 3.15 ms | 0.32 ms |
+| Physics steps per frame | 4.00 (capped, slow motion) | 0.46 | 0.30 |
+
+Physics only (no rendering), average of 3 runs of 300 steps
+
+| Balls | Version | Broad phase | Narrow phase | Whole step |
+|---|---|---|---|---|
+| 500 | Brute force | 1.39 ms | 0.04 ms | 1.51 ms |
+| 500 | Sweep (first version) | 0.12 ms | 0.29 ms | 0.50 ms |
+| 500 | Sweep (current) | 0.13 ms | 0.03 ms | 0.25 ms |
+| 1000 | Brute force | 5.43 ms | 0.12 ms | 5.74 ms |
+| 1000 | Sweep (first version) | 0.35 ms | 0.96 ms | 1.50 ms |
+| 1000 | Sweep (current) | 0.41 ms | 0.10 ms | 0.70 ms |
+| 2000 | Brute force | 21.08 ms | 0.39 ms | 21.92 ms |
+| 2000 | Sweep (first version) | 1.15 ms | 3.08 ms | 4.67 ms |
+| 2000 | Sweep (current) | 1.35 ms | 0.33 ms | 2.13 ms |
+
+Pairs per step at 2000 balls (all versions run on the same 600 steps)
+
+| | Brute force | Sweep (first version) | Sweep (current) |
+|---|---|---|---|
+| Pairs compared | 2,011,015 | 144,279 | 144,279 |
+| Pairs sent to the narrow phase | 1,221 | 15,166 | 1,221 |
+
+- At 2000 balls the current broad phase is about 16x faster than brute force, and the whole physics step about 10x faster.
+- The current version finds exactly the same pairs as brute force (checked on 600 steps each at 500, 1000 and 2000 balls).
+- The first version missed no pairs, but sent about 12x too many to the narrow phase, which cost about 2.7 ms per step.
+- Goals: physics keeps up with real time again and the pairs match. Still open: broad phase under 1 ms per call at 2000 balls (now about 1.35 ms).
+
 Contributing
 
 Follow the existing coding patterns. Keep changes minimal and run the project to verify there are no regressions. If making physics changes, test stacks and resting contacts and tune solver parameters accordingly.

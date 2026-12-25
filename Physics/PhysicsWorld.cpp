@@ -677,18 +677,46 @@ void PhysicsWorld::BuildBroad() {
 	}
 }
 
+//void PhysicsWorld::BroadPhase() {
+//	broadPhase.clear();
+//	for (int i = 0; i < colliders.size(); ++i) {
+//		for (int j = i + 1; j < colliders.size(); ++j) {
+//			ColliderComponent* a = colliders[i];
+//			ColliderComponent* b = colliders[j];
+//			if (a->getOwner() == b->getOwner()) continue;
+//			if (Collision::AABBTest(a->aabb, b->aabb)) {
+//				broadPhase.push_back(Pair(a, b));
+//			}
+//		}
+//	}
+//}
+
+bool checkOverlapYZ(const AABB& a, const AABB& b) {
+	bool overlapY = (a.min.y <= b.max.y) && (a.max.y >= b.min.y);
+	bool overlapZ = (a.min.z <= b.max.z) && (a.max.z >= b.min.z);
+	return overlapY && overlapZ;
+}
+
 void PhysicsWorld::BroadPhase() {
 	broadPhase.clear();
-	for (int i = 0; i < colliders.size(); ++i) {
-		for (int j = i + 1; j < colliders.size(); ++j) {
-			ColliderComponent* a = colliders[i];
-			ColliderComponent* b = colliders[j];
-			if (a->getOwner() == b->getOwner()) continue;
-			if (Collision::AABBTest(a->aabb, b->aabb)) {
-				broadPhase.push_back(Pair(a, b));
+	//sort colliders in order of minimum x of each aabb box - might want do this somewhere else rather than in the colliders list
+	//cobsider insertion sort - O(n) in this case
+	std::sort(colliders.begin(), colliders.end(), [](const ColliderComponent* a, const ColliderComponent* b) {
+		return a->aabb.min.x < b->aabb.min.x;
+	});
+
+	for (size_t i = 0; i < colliders.size(); ++i) {
+		for (size_t j = i+1; j < colliders.size(); ++j) {
+			//prune - sorted by x so next colliders wont pass this either
+			if (colliders[j]->aabb.min.x > colliders[i]->aabb.max.x) break;
+			if (colliders[i]->getOwner() == colliders[j]->getOwner()) continue;
+
+			if (checkOverlapYZ(colliders[i]->aabb, colliders[j]->aabb)) {
+				broadPhase.push_back(Pair(colliders[i], colliders[j]));
 			}
 		}
 	}
+
 }
 
 //closest hit over every collider. each hit found shortens the search for the rest
