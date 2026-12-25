@@ -1,4 +1,7 @@
 {
+    "configuration": {
+        "bgColor" :  [1.0,1.0,1.0]
+    },
     "objects": [
         {
             "id": 1,

@@ -37,6 +37,14 @@ CameraComponent* Scene::GetMainCamera() {
 	return mainCamera->GetComponent<CameraComponent>();
 }
 
+void Scene::SetBackgroundColor(const glm::vec3& color) {
+	backgroundColor = color;
+}
+
+const glm::vec3& Scene::GetBackgroundColor() const {
+	return backgroundColor;
+}
+
 void Scene::Start() {
 	physics.colliders.clear();
 	physics.bodies.clear();

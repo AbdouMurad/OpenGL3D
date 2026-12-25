@@ -23,6 +23,7 @@ class Scene {
 	bool dirtyScene = false;
 	ObjectHandle nextID = 1;
 	float physicsAccumulator = 0.0f; //frame time not yet simulated (fixed timestep)
+	glm::vec3 backgroundColor = glm::vec3(0.0f); //what the screen is cleared to each frame
 public:
 	EventBus eventBus;
 	GameObject& GetObject(ObjectHandle id);
@@ -31,6 +32,9 @@ public:
 
 	void SetMainCamera(GameObject& camera);
 	CameraComponent* GetMainCamera();
+
+	void SetBackgroundColor(const glm::vec3& color);
+	const glm::vec3& GetBackgroundColor() const;
 
 	void Start();
 	void Clear();

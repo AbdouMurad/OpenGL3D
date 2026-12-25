@@ -11,6 +11,13 @@ void SceneSerializer::Load(const std::string& path, Scene& scene) {
 	std::string jsonText = buffer.str();
 
 	json level = json::parse(jsonText);
+	if (level.contains("configuration")) {
+		json configurations = level["configuration"];
+		if (configurations.contains("bgColor")) {
+			json color = configurations["bgColor"];
+			scene.SetBackgroundColor({ color[0], color[1], color[2] });
+		}
+	}
 	json objects = level["objects"];
 	
 	for (const json& objectData : objects) {

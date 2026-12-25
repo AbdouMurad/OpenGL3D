@@ -151,12 +151,12 @@ public:
             RigidBodyComponent* rb = ball.AddComponent<RigidBodyComponent>();
             rb->SetMass(2);
             ColliderComponent* c = ball.AddComponent<ColliderComponent>(SHAPE::Sphere);
-            c->SetRadius(0.05f);
+            c->SetRadius(0.15f);
 
             TransformComponent* transform = player->GetComponent<TransformComponent>();
             rb->AddImpulse(transform->Forward() * (75.0f * rb->GetMass()));
             ball.GetComponent<TransformComponent>()->SetPosition(transform->GetPosition() + transform->Forward());
-            ball.GetComponent<TransformComponent>()->SetSize({ 0.1f,0.1f,0.1f });
+            ball.GetComponent<TransformComponent>()->SetSize({ 0.3f,0.3f,0.3f });
         }
     }
 };
@@ -289,14 +289,40 @@ public:
             GameObject& ball = scene.CreateObject();
             ball.AddComponent<MeshRenderer>(AssetManager::Get().LoadModel("assets/models/fireball.gltf"));
             RigidBodyComponent* rb = ball.AddComponent<RigidBodyComponent>();
-            rb->SetMass(5);
+            rb->SetMass(15);
             ColliderComponent* c = ball.AddComponent<ColliderComponent>(SHAPE::Sphere);
-            c->SetRadius(0.05f);
+            c->SetRadius(0.15f);
 
             TransformComponent* transform = player->GetComponent<TransformComponent>();
             rb->AddImpulse(transform->Forward() * (50.0f * rb->GetMass()));
             ball.GetComponent<TransformComponent>()->SetPosition(transform->GetPosition() + transform->Forward());
-            ball.GetComponent<TransformComponent>()->SetSize({ 0.1f,0.1f,0.1f });
+            ball.GetComponent<TransformComponent>()->SetSize({ 0.3f,0.3f,0.3f });
+
+            //ray straight ahead from the player's centre, ignoring the player's own colliders
+            /*TransformComponent* transform = player->GetComponent<TransformComponent>();
+            RaycastOptions options;
+            options.ignore = player;
+            RaycastHit hit;
+            if (scene.Raycast(transform->GetPosition(), transform->Forward(), hit, options)) {
+                std::cout << hit;
+            }
+            else {
+                std::cout << "Ray hit nothing\n";
+            }*/
+        }
+        if (Input::GetMouseButtonDown(1)) {
+            //sfireball shooting, replaced by a raycast for now
+            GameObject& ball = scene.CreateObject();
+            ball.AddComponent<MeshRenderer>(AssetManager::Get().LoadModel("assets/models/fireball.gltf"));
+            RigidBodyComponent* rb = ball.AddComponent<RigidBodyComponent>();
+            rb->SetMass(50);
+            ColliderComponent* c = ball.AddComponent<ColliderComponent>(SHAPE::Sphere);
+            c->SetRadius(0.25f);
+
+            TransformComponent* transform = player->GetComponent<TransformComponent>();
+            rb->AddImpulse(transform->Forward() * (40.0f * rb->GetMass()));
+            ball.GetComponent<TransformComponent>()->SetPosition(transform->GetPosition() + transform->Forward());
+            ball.GetComponent<TransformComponent>()->SetSize({ 0.5f,0.5f,0.5f });
 
             //ray straight ahead from the player's centre, ignoring the player's own colliders
             /*TransformComponent* transform = player->GetComponent<TransformComponent>();

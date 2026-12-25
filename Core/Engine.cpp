@@ -38,6 +38,7 @@ void Application::Run(Game& game) {
 	Input::SetCursorLocked(true);
 
 	startGame(game);
+	glm::vec3 color = game.scene.GetBackgroundColor();
 	while (!window.ShouldClose()) {
 		Time::Update();
 		float dt = Time::DeltaTime();	
@@ -54,7 +55,7 @@ void Application::Run(Game& game) {
 		}
 
 		//glClearColor(0.529, 0.808f, 0.922f, 1.0f);
-		glClearColor(0.0f, 0.0f, 0.0f, 1.0f);
+		glClearColor(color.x, color.y, color.z, 1.0f);
 		glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
 
 		game.Update(dt);

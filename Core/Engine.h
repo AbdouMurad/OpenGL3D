@@ -16,6 +16,7 @@ private:
 public:
 	SceneSerializer serializer;
 	Scene scene;
+	
 
 	virtual void Start(float width, float height) {};
 	virtual void Update(float dt) {};
