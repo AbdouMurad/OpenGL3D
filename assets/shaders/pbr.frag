@@ -201,7 +201,7 @@ void main() {
 	vec3 V = viewDir;
 
 
-	for (int i = 0; i < u_lightCount; ++i)
+	for (int i = 0; i < min(u_lightCount, MAX_LIGHTS); ++i)
 	{
 		vec3 L = normalize(u_lights[i].position - FragPos);
 

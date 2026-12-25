@@ -1,5 +1,6 @@
 #include "Scene.h"
 #include "Render/DebugRender.h"
+#include "Core/Time_.h"
 #include <cmath>
 #include <algorithm>
 
@@ -52,6 +53,7 @@ void Scene::Start() {
 }
 //Removes everything so the scene can be rebuilt from scratch (physics first, it holds pointers into the objects)
 void Scene::Clear() {
+	pendingDestroy.clear();
 	physics.Clear();
 	eventBus.Clear();
 	objects.clear();
@@ -62,9 +64,12 @@ void Scene::Clear() {
 }
 void Scene::Update(float dt) {
 	if (dirtyScene) Start();
-	for (std::unique_ptr<GameObject>& object : objects) {
-		object->Update(dt);
+	//by index, size fixed up front: components may create objects while this runs (they start updating next frame)
+	for (size_t i = 0, count = objects.size(); i < count; ++i) {
+		objects[i]->Update(dt);
 	}
+	FlushDestroyed();
+	if (dirtyScene) Start(); //objects created or destroyed above join/leave physics before it steps
 
 	//fixed timestep: physics always advances in exact 1/120 s steps, whatever the frame rate
 	//-> damping, sleeping and position correction behave the same at 60 fps and 1000 fps
@@ -75,13 +80,45 @@ void Scene::Update(float dt) {
 
 	physicsAccumulator += dt;
 	int steps = 0;
+	double physicsStart = glfwGetTime();
 	while (physicsAccumulator >= physicsStep && steps < maxStepsPerFrame) {
 		physics.Step(physicsStep);
 		physicsAccumulator -= physicsStep;
 		++steps;
 	}
+	Time::profile.physics = static_cast<float>((glfwGetTime() - physicsStart) * 1000.0);
 	//still behind after the cap -> drop the backlog, physics runs slower than real time instead of catching up
 	if (physicsAccumulator >= physicsStep) physicsAccumulator = 0.0f;
+}
+
+void Scene::DestroyObject(GameObject& object) {
+	pendingDestroy.insert(&object);
+}
+
+void Scene::AddBallJoint(RigidBodyComponent* a, RigidBodyComponent* b, const glm::vec3& worldAnchor, const glm::vec3& worldAxis, float coneAngleDegrees) {
+	physics.AddBallJoint(a, b, worldAnchor, worldAxis, coneAngleDegrees);
+}
+
+void Scene::FlushDestroyed() {
+	if (pendingDestroy.empty()) return;
+	//children go too: their transforms point at the parent's. repeat until no new child turns up (any depth)
+	bool grew = true;
+	while (grew) {
+		grew = false;
+		for (const std::unique_ptr<GameObject>& object : objects) {
+			if (pendingDestroy.contains(object.get())) continue;
+			TransformComponent* parent = object->GetComponent<TransformComponent>()->parent;
+			if (parent && pendingDestroy.contains(parent->getOwner())) {
+				pendingDestroy.insert(object.get());
+				grew = true;
+			}
+		}
+	}
+	if (mainCamera && pendingDestroy.contains(mainCamera)) mainCamera = nullptr;
+	physics.Forget(pendingDestroy);
+	std::erase_if(objects, [this](const std::unique_ptr<GameObject>& object) { return pendingDestroy.contains(object.get()); });
+	pendingDestroy.clear();
+	dirtyScene = true; //physics lists rebuilt before the next use
 }
 
 bool Scene::Raycast(const glm::vec3& origin, const glm::vec3& direction, RaycastHit& hit, const RaycastOptions& options) {
@@ -90,6 +127,7 @@ bool Scene::Raycast(const glm::vec3& origin, const glm::vec3& direction, Raycast
 }
 
 void Scene::DebugRender(DebugRenderer& renderer) {
+	if (!mainCamera) return;
 	for (const auto& obj : objects) {
 		ColliderComponent* collider = obj.get()->GetComponent<ColliderComponent>();
 		if (collider) {
@@ -115,23 +153,32 @@ void Scene::DebugRender(DebugRenderer& renderer) {
 
 void Scene::Render(Renderer& renderer) {
 	
-	//renderer.BeginFrame(); Not needed rn
+	if (!mainCamera) return; //nothing to look through (e.g. the camera was destroyed)
 	RenderFrame frame;
 	GetMainCamera()->UpdateMatrix();
 	frame.cameraMatrix = GetMainCamera()->cameraMatrix;
 	frame.cameraPosition = GetMainCamera()->GetPosition();
+	{
+		glm::quat q = mainCamera->GetComponent<TransformComponent>()->GetQuat();
+		frame.cameraRight = q * glm::vec3(1, 0, 0);
+		frame.cameraUp = q * glm::vec3(0, 1, 0);
+	}
+	frame.nearPlane = GetMainCamera()->nearPlane;
+	frame.farPlane = GetMainCamera()->farPlane;
 	for (std::unique_ptr<GameObject>& object : objects) {
 		auto* light = object.get()->GetComponent<PointLightComponent>();
 		auto* directionalLight = object.get()->GetComponent<DirectionalLightComponent>();
 		auto* transform = object.get()->GetComponent<TransformComponent>();
 		auto* mesh = object.get()->GetComponent<MeshRenderer>();
 		if (!transform) continue;
-		if (light)
+		//a switched off light (intensity 0) would still take one of the 16 slots
+		if (light && light->intensity > 0.0f && light->range > 0.0f)
 			frame.lights.push_back({
 				transform->GetPosition(),
 				light->color, //write getters and setters
 				light->intensity,
-				light->range
+				light->range,
+				light->reveal
 			});
 		if (directionalLight)
 			frame.directionalLights.push_back({
@@ -139,10 +186,12 @@ void Scene::Render(Renderer& renderer) {
 				directionalLight->color,
 				directionalLight->intensity
 			});
-		if (mesh) {
+		if (mesh && mesh->visible) {
 			frame.renderObjects.push_back({
 				transform->GetMatrix(),
-				mesh->modelID
+				mesh->modelID,
+				mesh->emissiveBoost,
+				mesh->castShadows
 			});
 		}
 	}

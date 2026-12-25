@@ -92,6 +92,9 @@ public:
 class MeshRenderer : public Component {
 public:
 	ModelHandle modelID = 0;
+	bool visible = true;
+	bool castShadows = true;
+	glm::vec3 emissiveBoost = glm::vec3(0.0f); //added to every material's emissive, e.g. a white hit flash
 	MeshRenderer(ModelHandle m);
 };
 

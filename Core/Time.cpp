@@ -6,6 +6,7 @@ float Time::fps = 0.0f;
 float Time::frameTimeMs = 0.0f;
 float Time::fpsTimer = 0.0f;
 int Time::frameCount = 0;
+Time::FrameProfile Time::profile;
 
 void Time::Update() {
 	float current = (float)glfwGetTime();

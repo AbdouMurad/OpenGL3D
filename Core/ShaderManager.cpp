@@ -8,6 +8,12 @@ ShaderManager& ShaderManager::Get()
     return instance;
 }
 
+void ShaderManager::SetMaterialShaderFiles(const std::string& vertexFile, const std::string& fragmentFile)
+{
+    materialVertexFile = vertexFile;
+    materialFragmentFile = fragmentFile;
+    materialShaders.clear(); //picked again on the next draw
+}
 
 ShaderHandle ShaderManager::GetMaterialShader(uint32_t flags)
 {
@@ -21,10 +27,10 @@ ShaderHandle ShaderManager::GetMaterialShader(uint32_t flags)
     ShaderHandle shader;
 
 
-    // For now: one universal PBR shader
+    // For now: one universal shader (PBR unless a game picked another)
     shader = AssetManager::Get().LoadShader(
-        "assets/shaders/pbr.vert",
-        "assets/shaders/pbr.frag"
+        materialVertexFile,
+        materialFragmentFile
     );
 
 

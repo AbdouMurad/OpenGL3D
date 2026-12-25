@@ -671,22 +671,29 @@ bool Collision::Test(ColliderComponent& a, ColliderComponent& b, Result& result)
 	return false;
 } 
 void PhysicsWorld::BuildBroad() {
+	movingColliders.clear();
+	fixedColliders.clear();
 	for (auto collider : colliders) {
 		collider->aabb = Collision::broadDispatchTable[(int)collider->shape->GetType()](*collider);
+		collider->aabbValid = true;
+		RigidBodyComponent* body = collider->GetRigidBody();
+		if (body && !body->IsStatic()) movingColliders.push_back(collider);
+		else fixedColliders.push_back(collider);
 	}
 }
 
+//two things that can't move never need testing -> only moving x moving and moving x fixed
+//(a level is mostly fixed walls/floors, so this skips the bulk of the pairs)
 void PhysicsWorld::BroadPhase() {
 	broadPhase.clear();
-	for (int i = 0; i < colliders.size(); ++i) {
-		for (int j = i + 1; j < colliders.size(); ++j) {
-			ColliderComponent* a = colliders[i];
-			ColliderComponent* b = colliders[j];
-			if (a->getOwner() == b->getOwner()) continue;
-			if (Collision::AABBTest(a->aabb, b->aabb)) {
-				broadPhase.push_back(Pair(a, b));
-			}
-		}
+	auto consider = [this](ColliderComponent* a, ColliderComponent* b) {
+		if (a->getOwner() == b->getOwner()) return;
+		if (!ColliderComponent::CanCollide(*a, *b)) return;
+		if (Collision::AABBTest(a->aabb, b->aabb)) broadPhase.push_back(Pair(a, b));
+	};
+	for (size_t i = 0; i < movingColliders.size(); ++i) {
+		for (size_t j = i + 1; j < movingColliders.size(); ++j) consider(movingColliders[i], movingColliders[j]);
+		for (ColliderComponent* fixed : fixedColliders) consider(movingColliders[i], fixed);
 	}
 }
 
@@ -698,9 +705,27 @@ bool PhysicsWorld::Raycast(const glm::vec3& origin, const glm::vec3& direction, 
 
 	bool found = false;
 	float closest = options.maxDistance;
+	//cheap slab test against last step's AABB (grown a little: things have moved since) before the exact shape test
+	//-> a ray only does real work for the handful of colliders it could actually touch
+	glm::vec3 inverse(1.0f / (std::abs(unitDirection.x) > 1e-8f ? unitDirection.x : 1e-8f),
+					  1.0f / (std::abs(unitDirection.y) > 1e-8f ? unitDirection.y : 1e-8f),
+					  1.0f / (std::abs(unitDirection.z) > 1e-8f ? unitDirection.z : 1e-8f));
+	constexpr float margin = 0.3f;
+	auto mightHit = [&](const ColliderComponent* c) {
+		if (!c->aabbValid) return true; //created since the last step: no box yet
+		glm::vec3 t1 = (c->aabb.min - margin - origin) * inverse;
+		glm::vec3 t2 = (c->aabb.max + margin - origin) * inverse;
+		glm::vec3 tMin = glm::min(t1, t2), tMax = glm::max(t1, t2);
+		float enter = std::max(std::max(tMin.x, tMin.y), tMin.z);
+		float exit = std::min(std::min(tMax.x, tMax.y), tMax.z);
+		return exit >= std::max(enter, 0.0f) && enter <= closest;
+	};
 	for (ColliderComponent* collider : colliders) {
 		if (!options.hitTriggers && collider->IsTrigger()) continue;
 		if (options.ignore && collider->getOwner() == options.ignore) continue;
+		if (!(collider->layer & options.layerMask)) continue;
+		if (options.ignoreGroup != 0 && collider->group == options.ignoreGroup) continue;
+		if (!mightHit(collider)) continue;
 
 		RaycastHit candidate;
 		if (Collision::Ray(origin, unitDirection, *collider, closest, candidate)) {
@@ -718,10 +743,127 @@ void PhysicsWorld::Clear() {
 	colliders.clear();
 	broadPhase.clear();
 	contacts.clear();
+	joints.clear();
+	movingColliders.clear();
+	fixedColliders.clear();
 	impulseCache.clear();
 	triggerBuffer1.clear();
 	triggerBuffer2.clear();
 	triggerBufferSwitch = false;
+}
+
+void PhysicsWorld::Forget(const std::unordered_set<const GameObject*>& owners) {
+	auto gone = [&owners](const Component* c) { return c && owners.contains(c->getOwner()); };
+	std::erase_if(joints, [&](const BallJoint& j) { return gone(j.a) || gone(j.b); });
+	std::erase_if(impulseCache, [&](const auto& entry) { return gone(entry.first.a) || gone(entry.first.b); });
+	//no exit events for these: whoever listens would get a pointer to a destroyed collider
+	std::erase_if(triggerBuffer1, [&](const Pair& p) { return gone(p.a) || gone(p.b); });
+	std::erase_if(triggerBuffer2, [&](const Pair& p) { return gone(p.a) || gone(p.b); });
+	std::erase_if(bodies, [&](const RigidBodyComponent* b) { return gone(b); });
+	std::erase_if(colliders, [&](const ColliderComponent* c) { return gone(c); });
+	contacts.clear();
+	broadPhase.clear();
+}
+
+//-------------------Joints-----------------
+//cross product as a matrix: Skew(r) * v == cross(r, v)
+static glm::mat3 Skew(const glm::vec3& r) {
+	return glm::mat3(
+		0.0f, r.z, -r.y,
+		-r.z, 0.0f, r.x,
+		r.y, -r.x, 0.0f);
+}
+
+void PhysicsWorld::AddBallJoint(RigidBodyComponent* a, RigidBodyComponent* b, const glm::vec3& worldAnchor, const glm::vec3& worldAxis, float coneAngleDegrees) {
+	if (!a || !b) return;
+	BallJoint joint;
+	joint.a = a;
+	joint.b = b;
+	glm::quat qA = a->getOwner()->GetComponent<TransformComponent>()->GetQuat();
+	glm::quat qB = b->getOwner()->GetComponent<TransformComponent>()->GetQuat();
+	joint.localAnchorA = glm::inverse(qA) * (worldAnchor - a->GetCenterMass());
+	joint.localAnchorB = glm::inverse(qB) * (worldAnchor - b->GetCenterMass());
+	glm::vec3 axis = glm::length2(worldAxis) > 1e-8f ? glm::normalize(worldAxis) : glm::vec3(0, 1, 0);
+	joint.localAxisA = glm::inverse(qA) * axis;
+	joint.localAxisB = glm::inverse(qB) * axis;
+	joint.coneAngle = glm::radians(coneAngleDegrees);
+	joints.push_back(joint);
+}
+
+//once per step: world anchors, effective mass, how far the joint has drifted apart (fed back as a bias velocity)
+void PhysicsWorld::PrepareJoint(BallJoint& j, float dt) {
+	const bool movesA = !j.a->IsStatic();
+	const bool movesB = !j.b->IsStatic();
+	glm::quat qA = j.a->getOwner()->GetComponent<TransformComponent>()->GetQuat();
+	glm::quat qB = j.b->getOwner()->GetComponent<TransformComponent>()->GetQuat();
+	j.rA = qA * j.localAnchorA;
+	j.rB = qB * j.localAnchorB;
+	j.invMassA = movesA ? j.a->GetInverseMass() : 0.0f;
+	j.invMassB = movesB ? j.b->GetInverseMass() : 0.0f;
+	j.invIA = movesA ? j.a->GetInverseInertiaWorld() : glm::mat3(0.0f);
+	j.invIB = movesB ? j.b->GetInverseInertiaWorld() : glm::mat3(0.0f);
+
+	//K = (1/mA + 1/mB) I - [rA] IA^-1 [rA] - [rB] IB^-1 [rB]
+	glm::mat3 sA = Skew(j.rA);
+	glm::mat3 sB = Skew(j.rB);
+	glm::mat3 K = glm::mat3(j.invMassA + j.invMassB) - sA * j.invIA * sA - sB * j.invIB * sB;
+	j.pointMass = glm::determinant(K) > 1e-9f ? glm::inverse(K) : glm::mat3(0.0f);
+
+	//Baumgarte: close a fraction of the gap every step
+	constexpr float beta = 0.2f;
+	glm::vec3 error = (j.b->GetCenterMass() + j.rB) - (j.a->GetCenterMass() + j.rA);
+	j.bias = error * (beta / dt);
+
+	//cone: only acts once the axes are bent past the limit
+	j.coneActive = false;
+	if (j.coneAngle > 0.0f) {
+		glm::vec3 axisA = qA * j.localAxisA;
+		glm::vec3 axisB = qB * j.localAxisB;
+		float angle = std::acos(glm::clamp(glm::dot(axisA, axisB), -1.0f, 1.0f));
+		glm::vec3 bendAxis = glm::cross(axisA, axisB);
+		if (angle > j.coneAngle && glm::length2(bendAxis) > 1e-8f) {
+			j.coneActive = true;
+			j.coneAxis = glm::normalize(bendAxis); //turning b about this axis bends it further from a
+			float k = glm::dot(j.coneAxis, (j.invIA + j.invIB) * j.coneAxis);
+			j.coneMass = k > 1e-9f ? 1.0f / k : 0.0f;
+			j.coneBias = (angle - j.coneAngle) * (beta / dt);
+		}
+	}
+	if (!j.coneActive) j.coneImpulse = 0.0f;
+
+	//warm start with what held the joint together last step
+	glm::vec3 P = j.impulse;
+	if (j.coneActive) {
+		glm::vec3 angular = j.coneAxis * j.coneImpulse;
+		j.a->angularVelocity -= j.invIA * angular;
+		j.b->angularVelocity += j.invIB * angular;
+	}
+	j.a->velocity -= P * j.invMassA;
+	j.a->angularVelocity -= j.invIA * glm::cross(j.rA, P);
+	j.b->velocity += P * j.invMassB;
+	j.b->angularVelocity += j.invIB * glm::cross(j.rB, P);
+}
+
+void PhysicsWorld::SolveJoint(BallJoint& j) {
+	//cone first: it's the softer of the two, the point constraint gets the last word
+	if (j.coneActive && j.coneMass > 0.0f) {
+		float bendSpeed = glm::dot(j.b->angularVelocity - j.a->angularVelocity, j.coneAxis);
+		float lambda = -j.coneMass * (bendSpeed + j.coneBias);
+		float old = j.coneImpulse;
+		j.coneImpulse = glm::min(old + lambda, 0.0f); //may only pull the axes back together
+		glm::vec3 angular = j.coneAxis * (j.coneImpulse - old);
+		j.a->angularVelocity -= j.invIA * angular;
+		j.b->angularVelocity += j.invIB * angular;
+	}
+
+	glm::vec3 velocityA = j.a->velocity + glm::cross(j.a->angularVelocity, j.rA);
+	glm::vec3 velocityB = j.b->velocity + glm::cross(j.b->angularVelocity, j.rB);
+	glm::vec3 P = j.pointMass * -(velocityB - velocityA + j.bias);
+	j.impulse += P;
+	j.a->velocity -= P * j.invMassA;
+	j.a->angularVelocity -= j.invIA * glm::cross(j.rA, P);
+	j.b->velocity += P * j.invMassB;
+	j.b->angularVelocity += j.invIB * glm::cross(j.rB, P);
 }
 
 void PhysicsWorld::Step(float dt) {
@@ -752,10 +894,17 @@ void PhysicsWorld::Step(float dt) {
 	for (Contact& contact : contacts) {
 		WarmStart(contact);
 	}
+	for (BallJoint& joint : joints) {
+		PrepareJoint(joint, dt);
+	}
 
 	//iterate the velocity solve over the fixed contacts -> each pass carries corrections further through stacks/piles
-	constexpr int solverIterations = 6;
+	//joints share the loop so a ragdoll's limbs and the floor under them settle together
+	const int solverIterations = joints.empty() ? 6 : 10;
 	for (int i = 0; i < solverIterations; ++i) {
+		for (BallJoint& joint : joints) {
+			SolveJoint(joint);
+		}
 		for (Contact& contact : contacts) {
 			SolveContact(contact);
 		}
@@ -1039,6 +1188,7 @@ void PhysicsWorld::Integrate(RigidBodyComponent* body, float dt) {
 	glm::vec3 acceleration = body->accumulatedForce * body->inverseMass;
 	body->velocity += acceleration * dt;
 	body->velocity += body->pendingImpulse * body->inverseMass;
+	if (body->linearDamping > 0.0f) body->velocity *= 1.0f / (1.0f + body->linearDamping * dt);
 	transform->Translate(body->velocity * dt);
 
 	//rotation fully locked -> skip all torque, inertia and spin work
@@ -1058,9 +1208,14 @@ void PhysicsWorld::Integrate(RigidBodyComponent* body, float dt) {
 	body->ApplyConstraint();
 
 	//time based, so it's the same at any step rate. 0.6/s ~= the old 0.995 per step at 120 steps/s
-	constexpr float angularDamping = 0.6f;
-	body->angularVelocity *= 1.0f / (1.0f + angularDamping * dt);
+	body->angularVelocity *= 1.0f / (1.0f + body->angularDamping * dt);
+	//light, jointed bodies can be flung into a spin the step can't follow -> cap it
+	constexpr float maxAngularSpeed = 40.0f; //rad/s
 	float angularSpeed = glm::length(body->angularVelocity);
+	if (angularSpeed > maxAngularSpeed) {
+		body->angularVelocity *= maxAngularSpeed / angularSpeed;
+		angularSpeed = maxAngularSpeed;
+	}
 	if (angularSpeed < 1e-5f) {
 		body->angularVelocity = glm::vec3(0.0f);
 		return;

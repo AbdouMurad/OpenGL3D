@@ -53,6 +53,7 @@ void ShadowMap::BeginLayer(int layer) {
 	}
 	//remember the window's viewport so End() can put it back
 	glGetIntegerv(GL_VIEWPORT, savedViewport);
+	glGetIntegerv(GL_FRAMEBUFFER_BINDING, &savedFramebuffer);
 
 	fbo.AttachDepthTextureLayer(textureID, layer); //also binds the framebuffer
 	glViewport(0, 0, size, size);
@@ -61,7 +62,7 @@ void ShadowMap::BeginLayer(int layer) {
 }
 
 void ShadowMap::End() {
-	fbo.Unbind();
+	glBindFramebuffer(GL_FRAMEBUFFER, savedFramebuffer);
 	glViewport(savedViewport[0], savedViewport[1], savedViewport[2], savedViewport[3]);
 }
 

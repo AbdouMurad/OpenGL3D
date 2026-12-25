@@ -41,4 +41,19 @@ public:
 	//closest collider along a ray (see RaycastHit / RaycastOptions in PhysicsWorld.h). false = hit nothing
 	bool Raycast(const glm::vec3& origin, const glm::vec3& direction, RaycastHit& hit, const RaycastOptions& options = {});
 
+	//removed at the end of this frame's Update, together with every object parented under it
+	//pointers to it stay valid until then. safe to call from inside a component's Update
+	void DestroyObject(GameObject& object);
+	bool IsPendingDestroy(const GameObject& object) const { return pendingDestroy.contains(&object); }
+
+	//see PhysicsWorld::AddBallJoint
+	void AddBallJoint(RigidBodyComponent* a, RigidBodyComponent* b, const glm::vec3& worldAnchor, const glm::vec3& worldAxis, float coneAngleDegrees);
+
+	size_t ObjectCount() const { return objects.size(); }
+	PhysicsWorld& Physics() { return physics; }
+
+private:
+	std::unordered_set<const GameObject*> pendingDestroy;
+	void FlushDestroyed();
+
 };

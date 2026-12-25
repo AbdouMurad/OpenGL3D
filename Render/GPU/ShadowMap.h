@@ -28,4 +28,5 @@ public:
 private:
 	FBO fbo;
 	GLint savedViewport[4];	//window viewport, restored by End()
+	GLint savedFramebuffer = 0; //whatever was being drawn into before BeginLayer (the window or an offscreen target)
 };

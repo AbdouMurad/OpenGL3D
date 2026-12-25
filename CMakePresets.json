@@ -14,7 +14,20 @@
     ],
     "buildPresets": [
         {
+            "name": "release",
+            "displayName": "Release (play the game)",
+            "configurePreset": "vs2022-vcpkg",
+            "configuration": "Release"
+        },
+        {
+            "name": "debug",
+            "displayName": "Debug (slow, for stepping through code)",
+            "configurePreset": "vs2022-vcpkg",
+            "configuration": "Debug"
+        },
+        {
             "name": "build-vs2022-vcpkg",
+            "displayName": "Default (Debug)",
             "configurePreset": "vs2022-vcpkg"
         }
     ]

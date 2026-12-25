@@ -11,6 +11,8 @@ public:
 	glm::vec3 color = { 1.0f, 1.0f, 1.0f };
 	float intensity = 1.0f;
 	float range = 15.0f;
+	//0..1: how much true colour this light brings back in a desaturated (noir) world. 0 = lights but stays gray
+	float reveal = 0.0f;
 };
 
 //sun-like light: same direction everywhere and no falloff with distance

@@ -48,6 +48,37 @@ struct RaycastOptions {
 	float maxDistance = FLT_MAX;		//how far to look, infinite by default
 	bool hitTriggers = false;			//trigger zones are usually invisible -> skipped
 	const GameObject* ignore = nullptr; //skip this object's colliders (e.g. whoever is shooting)
+	uint32_t layerMask = ~0u;			//only colliders whose layer is in this mask
+	int ignoreGroup = 0;				//skip colliders in this (non-zero) group
+};
+
+//ball and socket: keeps one point of body a glued to one point of body b, both can turn freely around it
+//optional cone: the two bodies' axes (given at creation) can bend at most coneAngle apart -> knees/necks don't fold through
+struct BallJoint {
+	RigidBodyComponent* a = nullptr;
+	RigidBodyComponent* b = nullptr;
+	glm::vec3 localAnchorA = glm::vec3(0); //in each body's rotated frame, relative to its centre
+	glm::vec3 localAnchorB = glm::vec3(0);
+	glm::vec3 localAxisA = glm::vec3(0, 1, 0);
+	glm::vec3 localAxisB = glm::vec3(0, 1, 0);
+	float coneAngle = 0.0f; //radians, 0 = no limit
+
+	//---solver state (rebuilt every step, impulses carried over for warm starting)---
+	glm::vec3 rA = glm::vec3(0);
+	glm::vec3 rB = glm::vec3(0);
+	glm::mat3 invIA = glm::mat3(0);
+	glm::mat3 invIB = glm::mat3(0);
+	float invMassA = 0.0f;
+	float invMassB = 0.0f;
+	glm::mat3 pointMass = glm::mat3(0); //inverse of the 3x3 effective mass
+	glm::vec3 bias = glm::vec3(0);
+	glm::vec3 impulse = glm::vec3(0);
+
+	bool coneActive = false;
+	glm::vec3 coneAxis = glm::vec3(0);
+	float coneMass = 0.0f;
+	float coneBias = 0.0f;
+	float coneImpulse = 0.0f;
 };
 
 namespace Collision {
@@ -190,8 +221,14 @@ class PhysicsWorld {
 	void StoreImpulses();
 	void CorrectPosition(const Contact& contact);
 	void UpdateTrigger();
+	void PrepareJoint(BallJoint& joint, float dt);
+	void SolveJoint(BallJoint& joint);
 
 	std::vector<Contact> contacts;
+	std::vector<BallJoint> joints;
+	//split every step: pairs are only tested when at least one side can move
+	std::vector<ColliderComponent*> movingColliders;
+	std::vector<ColliderComponent*> fixedColliders;
 	std::unordered_map<Pair, CachedManifold, PairHash> impulseCache; //last step's totals per touching pair
 
 
@@ -210,6 +247,11 @@ public:
 	glm::vec3 gravity = glm::vec3(0, -9.81, 0);
 	void Step(float dt);
 	void Clear();
+
+	//worldAnchor: the shared point. worldAxis: direction both bodies line up along now, for the cone limit
+	void AddBallJoint(RigidBodyComponent* a, RigidBodyComponent* b, const glm::vec3& worldAnchor, const glm::vec3& worldAxis, float coneAngleDegrees);
+	//drops every reference to these objects (joints, cached contacts, trigger overlaps) before they're destroyed
+	void Forget(const std::unordered_set<const GameObject*>& owners);
 
 	//closest collider along the ray. direction doesn't need to be normalized. false = hit nothing
 	bool Raycast(const glm::vec3& origin, const glm::vec3& direction, RaycastHit& hit, const RaycastOptions& options = {}) const;

@@ -50,6 +50,9 @@ class ThirdPersonCamera : public Component {
 
     bool aiming = false;
     bool sprinting = false;
+    bool mouseLook = true;
+    float rumble = 0.0f;
+    uint32_t collisionMask = ~0u; //what the camera keeps out of (e.g. not lamps or bodies)
     int skipMouseFrames = 2; //the first cursor update jumps from (0,0) to the real position -> ignore it
 
     //frame-rate independent "move a fraction of the way there": same feel at 30 and 300 fps
@@ -69,7 +72,7 @@ public:
 
     void Update(float dt) override {
         //---- input ----
-        glm::vec2 mouseDelta = Input::GetMouseDelta();
+        glm::vec2 mouseDelta = mouseLook ? Input::GetMouseDelta() : glm::vec2(0.0f);
         if (skipMouseFrames > 0) { --skipMouseFrames; mouseDelta = glm::vec2(0.0f); }
         float lookScale = aiming ? 0.6f : 1.0f; //finer control while aiming
         yaw -= mouseDelta.x * sensitivity * lookScale;
@@ -77,7 +80,7 @@ public:
         pitch = std::clamp(pitch, minPitch, maxPitch);
         yaw = std::fmod(yaw, 360.0f);
 
-        zoomDistance = std::clamp(zoomDistance - Input::GetScrollDelta() * 0.8f, minZoom, maxZoom);
+        if (mouseLook) zoomDistance = std::clamp(zoomDistance - Input::GetScrollDelta() * 0.8f, minZoom, maxZoom);
 
         //---- follow ----
         glm::vec3 targetPivot = target->GetComponent<TransformComponent>()->GetPosition() + pivotOffset;
@@ -100,6 +103,7 @@ public:
         RaycastOptions options;
         options.ignore = target;
         options.maxDistance = wanted + wallPadding;
+        options.layerMask = collisionMask;
         RaycastHit hit;
         if (wanted > 1e-4f && scene->Raycast(pivot, toDesired, hit, options)) {
             allowed = std::max(0.2f, hit.distance - wallPadding);
@@ -113,7 +117,7 @@ public:
         //---- shake ----
         trauma = std::max(0.0f, trauma - dt * 1.5f);
         shakeTime += dt;
-        float shake = trauma * trauma * maxShakeAngle;
+        float shake = trauma * trauma * maxShakeAngle + rumble;
         //sum of sines at odd frequencies: cheap, smooth, doesn't visibly repeat
         float shakeYaw = shake * (std::sin(shakeTime * 37.0f) + 0.5f * std::sin(shakeTime * 71.0f));
         float shakePitch = shake * (std::sin(shakeTime * 43.0f + 1.3f) + 0.5f * std::sin(shakeTime * 89.0f));
@@ -153,6 +157,24 @@ public:
     //ray through the middle of the screen: where the player is aiming
     glm::vec3 GetAimOrigin() const { return owner->GetComponent<TransformComponent>()->GetPosition(); }
     glm::vec3 GetAimDirection() const { return GetRotation() * glm::vec3(0, 0, -1); }
+
+    //follow something else (e.g. the ragdoll of whoever it was following)
+    void SetTarget(GameObject* t) { target = t; }
+    GameObject* GetTarget() const { return target; }
+    //false: mouse and scroll are ignored, SetLook drives it (scripted cameras)
+    void SetMouseLook(bool enabled) { mouseLook = enabled; }
+    void SetLook(float yawDegrees, float pitchDegrees) { yaw = yawDegrees; pitch = std::clamp(pitchDegrees, minPitch, maxPitch); }
+    float GetPitch() const { return pitch; }
+    void SetZoom(float distance, float minimum, float maximum) {
+        minZoom = minimum; maxZoom = maximum;
+        zoomDistance = std::clamp(distance, minimum, maximum);
+    }
+    void SetAimDistance(float d) { aimDistance = d; }
+    void SetPivotOffset(const glm::vec3& offset) { pivotOffset = offset; }
+    void SetShoulder(float normal, float aim) { normalShoulder = normal; aimShoulder = aim; }
+    //constant background shake in degrees (a rattling train)
+    void SetRumble(float degrees) { rumble = degrees; }
+    void SetCollisionMask(uint32_t mask) { collisionMask = mask; }
 
     void SetAiming(bool a) { aiming = a; }
     void SetSprinting(bool s) { sprinting = s; }

@@ -11,6 +11,9 @@ public:
     // Get the shader needed for a material
     ShaderHandle GetMaterialShader(uint32_t materialFlags);
 
+    //every material draws with this pair from now on (default: the PBR shader)
+    void SetMaterialShaderFiles(const std::string& vertexFile, const std::string& fragmentFile);
+
     // Special-purpose shaders
     //ShaderHandle GetUnlitShader();
     //ShaderHandle GetSkyboxShader();
@@ -28,6 +31,9 @@ private:
 
 
     std::unordered_map<uint32_t, ShaderHandle> materialShaders;
+
+    std::string materialVertexFile = "assets/shaders/pbr.vert";
+    std::string materialFragmentFile = "assets/shaders/pbr.frag";
 
     ShaderHandle unlitShader = 0;
     ShaderHandle skyboxShader = 0;

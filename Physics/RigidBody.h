@@ -71,6 +71,12 @@ public:
     float GetFriction() const;
     void SetFriction(float friction);
 
+    //per second, time based. linear 0 = no air drag. angular defaults to a light spin-down
+    float GetLinearDamping() const { return linearDamping; }
+    void SetLinearDamping(float d) { linearDamping = glm::max(d, 0.0f); }
+    float GetAngularDamping() const { return angularDamping; }
+    void SetAngularDamping(float d) { angularDamping = glm::max(d, 0.0f); }
+
     bool IsStatic() const;
     bool UseGravity() const;
     void ToggleStatic();
@@ -112,6 +118,8 @@ private:
     bool useGravity = true;
     float restitution = 0.0f;
     float friction = 0.5f;
+    float linearDamping = 0.0f;
+    float angularDamping = 0.6f;
 
     bool inContact = false; //touched a non-trigger collider this physics step
     float restTimer = 0.0f; //how long it's been nearly still while touching something (seconds)

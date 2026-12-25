@@ -18,6 +18,9 @@ class Shader {
 	GLint getLocation(const std::string& name);
 
 public:
+	//location by name, cached (-1 = not in this shader). for setting uniforms without the name lookup
+	GLint Location(const std::string& name) { return getLocation(name); }
+
 	void setFloat(const std::string& name, float value);
 	void setInt(const std::string& name, int value);
 	void setVec2(const std::string& name, const glm::vec2& value);

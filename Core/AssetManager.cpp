@@ -536,3 +536,7 @@ void AssetManager::Clear() {
 	modelCache.clear();
 	shaderCache.clear();
 }
+ModelHandle AssetManager::AddModel(std::unique_ptr<Model> model) {
+	models[nextID] = std::move(model);
+	return nextID++;
+}

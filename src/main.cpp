@@ -372,11 +372,33 @@ public:
     }
 };
 
-int main() {
-    LevelLoader game;
-    //BallDisplay game;
-    //Shooter game;4
-    Application app = Application(1920, 1080, "GAME");
+#include "noir/NoirGame.h"
+#include "CrashHandler.h"
+#include <cstring>
+
+//default: the noir train game. --autotest plays itself and saves screenshots to captures/, --god = no bullet damage,
+//--window = not fullscreen, --level = the older level loader demo
+int main(int argc, char** argv) {
+    InstallCrashHandler();
+    StartHangWatchdog(8.0f);
+    noir::NoirOptions options;
+    bool windowed = false;
+    bool levelDemo = false;
+    for (int i = 1; i < argc; ++i) {
+        if (std::strcmp(argv[i], "--autotest") == 0) { options.autotest = true; windowed = true; }
+        else if (std::strcmp(argv[i], "--god") == 0) options.god = true;
+        else if (std::strcmp(argv[i], "--scenario") == 0 && i + 1 < argc) { options.scenario = argv[++i]; options.autotest = true; windowed = true; }
+        else if (std::strcmp(argv[i], "--window") == 0) windowed = true;
+        else if (std::strcmp(argv[i], "--level") == 0) levelDemo = true;
+    }
+    if (levelDemo) {
+        LevelLoader game;
+        Application app = Application(1920, 1080, "GAME");
+        app.Run(game);
+        return 0;
+    }
+    noir::NoirGame game(options);
+    Application app = Application(1600, 900, "Midnight Express", !windowed);
     app.Run(game);
     return 0;
 }

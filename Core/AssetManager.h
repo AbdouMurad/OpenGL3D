@@ -45,6 +45,8 @@ public:
     // Meshes are SPECIAL (usually generated, not loaded)
     MeshHandle CreateMesh(std::vector<Vertex>& vertices, std::vector<GLuint>& indices); //TODO: use && for moving large data -> look more into this
     MaterialHandle CreateMaterial(Material material);
+    //takes a model built in code (e.g. procedural geometry) and hands back its handle
+    ModelHandle AddModel(std::unique_ptr<Model> model);
 
     // GET (fast lookup)
     Model& GetModel(ModelHandle id);
