@@ -1084,7 +1084,26 @@ void PhysicsWorld::Integrate(RigidBodyComponent* body, float dt) {
 	glm::vec3 acceleration = body->accumulatedForce * body->inverseMass;
 	body->velocity += acceleration * dt;
 	body->velocity += body->pendingImpulse * body->inverseMass;
-	transform->Translate(body->velocity * dt);
+	glm::vec3 motion = body->velocity * dt;
+
+	//fast spheres: look ahead before moving, otherwise they can land deep inside a box and get pushed out of the wrong face
+	//only needed when one step moves further than the radius (slower -> the centre can't get inside in one step)
+	ColliderComponent* collider = body->owner->GetComponent<ColliderComponent>();
+	if (collider && !collider->IsTrigger() && collider->shape->GetType() == SHAPE::Sphere) {
+		float radius = static_cast<Sphere*>(collider->shape.get())->GetRadius();
+		float distance = glm::length(motion);
+		if (distance > radius) {
+			RaycastOptions options;
+			options.maxDistance = distance;
+			options.ignore = body->owner; //don't hit itself
+			RaycastHit hit;
+			//stop at the surface. velocity stays the same -> the solver still sees the full impact speed
+			if (Raycast(transform->GetPosition(), motion, hit, options)) {
+				motion *= hit.distance / distance;
+			}
+		}
+	}
+	transform->Translate(motion);
 
 	//rotation fully locked -> skip all torque, inertia and spin work
 	if (body->IsRotationFrozen()) {

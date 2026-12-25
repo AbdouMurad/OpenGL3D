@@ -151,12 +151,12 @@ public:
             RigidBodyComponent* rb = ball.AddComponent<RigidBodyComponent>();
             rb->SetMass(2);
             ColliderComponent* c = ball.AddComponent<ColliderComponent>(SHAPE::Sphere);
-            c->SetRadius(0.15f);
+            c->SetRadius(0.05f);
 
             TransformComponent* transform = player->GetComponent<TransformComponent>();
             rb->AddImpulse(transform->Forward() * (75.0f * rb->GetMass()));
             ball.GetComponent<TransformComponent>()->SetPosition(transform->GetPosition() + transform->Forward());
-            ball.GetComponent<TransformComponent>()->SetSize({ 0.3f,0.3f,0.3f });
+            ball.GetComponent<TransformComponent>()->SetSize({ 0.1f,0.1f,0.1f });
         }
     }
 };
@@ -291,12 +291,12 @@ public:
             RigidBodyComponent* rb = ball.AddComponent<RigidBodyComponent>();
             rb->SetMass(5);
             ColliderComponent* c = ball.AddComponent<ColliderComponent>(SHAPE::Sphere);
-            c->SetRadius(0.15f);
+            c->SetRadius(0.05f);
 
             TransformComponent* transform = player->GetComponent<TransformComponent>();
             rb->AddImpulse(transform->Forward() * (50.0f * rb->GetMass()));
             ball.GetComponent<TransformComponent>()->SetPosition(transform->GetPosition() + transform->Forward());
-            ball.GetComponent<TransformComponent>()->SetSize({ 0.3f,0.3f,0.3f });
+            ball.GetComponent<TransformComponent>()->SetSize({ 0.1f,0.1f,0.1f });
 
             //ray straight ahead from the player's centre, ignoring the player's own colliders
             /*TransformComponent* transform = player->GetComponent<TransformComponent>();

@@ -159,10 +159,3 @@ Pairs per step at 2000 balls (all versions run on the same 600 steps)
 - The first version missed no pairs, but sent about 12x too many to the narrow phase, which cost about 2.7 ms per step.
 - Goals: physics keeps up with real time again and the pairs match. Still open: broad phase under 1 ms per call at 2000 balls (now about 1.35 ms).
 
-Contributing
-
-Follow the existing coding patterns. Keep changes minimal and run the project to verify there are no regressions. If making physics changes, test stacks and resting contacts and tune solver parameters accordingly.
-
-License
-
-Check for a license file in the repository root before reuse.
