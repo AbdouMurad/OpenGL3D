@@ -24,8 +24,8 @@ void Application::Run(Game& game) {
 	glCullFace(GL_BACK);
 	glFrontFace(GL_CCW);
 
-	//turns off vsync -> only use to test fps
-	glfwSwapInterval(0);
+	//1 = vsync on (fps matches the monitor), 0 = off -> only use 0 to test fps
+	glfwSwapInterval(1);
 
 	std::cout << glGetString(GL_VERSION) << std::endl;
 

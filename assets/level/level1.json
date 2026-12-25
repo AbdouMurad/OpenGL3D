@@ -13,7 +13,7 @@
 				"size": [ 1, 1, 1 ]
 			},
 			"Mesh": {
-				"model_name": "ground/brick.gltf"
+				"model_name": "platformer/platform.gltf"
 			},
 			"RigidBody": {
 				"mass": 1.0,

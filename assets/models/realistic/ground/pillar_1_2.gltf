@@ -1,0 +1,203 @@
+{
+ "asset": {
+  "version": "2.0"
+ },
+ "scene": 0,
+ "scenes": [
+  {
+   "nodes": [
+    0
+   ]
+  }
+ ],
+ "nodes": [
+  {
+   "mesh": 0,
+   "name": "pillar_1_2"
+  }
+ ],
+ "meshes": [
+  {
+   "primitives": [
+    {
+     "attributes": {
+      "POSITION": 0,
+      "NORMAL": 1,
+      "TEXCOORD_0": 2,
+      "TANGENT": 3
+     },
+     "indices": 4,
+     "material": 0
+    },
+    {
+     "attributes": {
+      "POSITION": 0,
+      "NORMAL": 1,
+      "TEXCOORD_0": 2,
+      "TANGENT": 3
+     },
+     "indices": 5,
+     "material": 1
+    }
+   ]
+  }
+ ],
+ "materials": [
+  {
+   "name": "moss",
+   "normalTexture": {
+    "index": 1
+   },
+   "pbrMetallicRoughness": {
+    "baseColorTexture": {
+     "index": 0
+    },
+    "metallicFactor": 0,
+    "metallicRoughnessTexture": {
+     "index": 2
+    }
+   }
+  },
+  {
+   "name": "dirt",
+   "normalTexture": {
+    "index": 4
+   },
+   "pbrMetallicRoughness": {
+    "baseColorTexture": {
+     "index": 3
+    },
+    "metallicFactor": 0,
+    "metallicRoughnessTexture": {
+     "index": 5
+    }
+   }
+  }
+ ],
+ "textures": [
+  {
+   "source": 0
+  },
+  {
+   "source": 1
+  },
+  {
+   "source": 2
+  },
+  {
+   "source": 3
+  },
+  {
+   "source": 4
+  },
+  {
+   "source": 5
+  }
+ ],
+ "images": [
+  {
+   "uri": "forrest_ground_01_diff_1k.jpg"
+  },
+  {
+   "uri": "forrest_ground_01_nor_gl_1k.jpg"
+  },
+  {
+   "uri": "forrest_ground_01_arm_1k.jpg"
+  },
+  {
+   "uri": "forest_ground_04_diff_1k.jpg"
+  },
+  {
+   "uri": "forest_ground_04_nor_gl_1k.jpg"
+  },
+  {
+   "uri": "forest_ground_04_arm_1k.jpg"
+  }
+ ],
+ "accessors": [
+  {
+   "bufferView": 0,
+   "componentType": 5126,
+   "count": 1392,
+   "type": "VEC3",
+   "min": [
+    -0.009913519448268376,
+    -4.625,
+    -0.5
+   ],
+   "max": [
+    1.2108860746750065,
+    0.011487090163650763,
+    0.606350295242904
+   ]
+  },
+  {
+   "bufferView": 1,
+   "componentType": 5126,
+   "count": 1392,
+   "type": "VEC3"
+  },
+  {
+   "bufferView": 2,
+   "componentType": 5126,
+   "count": 1392,
+   "type": "VEC2"
+  },
+  {
+   "bufferView": 3,
+   "componentType": 5126,
+   "count": 1392,
+   "type": "VEC4"
+  },
+  {
+   "bufferView": 4,
+   "componentType": 5123,
+   "count": 1500,
+   "type": "SCALAR"
+  },
+  {
+   "bufferView": 5,
+   "componentType": 5123,
+   "count": 6300,
+   "type": "SCALAR"
+  }
+ ],
+ "bufferViews": [
+  {
+   "buffer": 0,
+   "byteOffset": 0,
+   "byteLength": 16704
+  },
+  {
+   "buffer": 0,
+   "byteOffset": 16704,
+   "byteLength": 16704
+  },
+  {
+   "buffer": 0,
+   "byteOffset": 33408,
+   "byteLength": 11136
+  },
+  {
+   "buffer": 0,
+   "byteOffset": 44544,
+   "byteLength": 22272
+  },
+  {
+   "buffer": 0,
+   "byteOffset": 66816,
+   "byteLength": 3000
+  },
+  {
+   "buffer": 0,
+   "byteOffset": 69816,
+   "byteLength": 12600
+  }
+ ],
+ "buffers": [
+  {
+   "uri": "pillar_1_2.bin",
+   "byteLength": 82416
+  }
+ ]
+}

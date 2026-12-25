@@ -1,0 +1,298 @@
+{
+ "asset": {
+  "generator": "Khronos glTF Blender I/O v4.2.60",
+  "version": "2.0"
+ },
+ "scene": 0,
+ "scenes": [
+  {
+   "nodes": [
+    0
+   ]
+  }
+ ],
+ "nodes": [
+  {
+   "mesh": 0,
+   "name": "spikeball"
+  }
+ ],
+ "materials": [
+  {
+   "doubleSided": true,
+   "name": "dead_quiver_trunk",
+   "normalTexture": {
+    "index": 0
+   },
+   "pbrMetallicRoughness": {
+    "baseColorTexture": {
+     "index": 1
+    },
+    "metallicFactor": 0,
+    "metallicRoughnessTexture": {
+     "index": 2
+    },
+    "baseColorFactor": [
+     0.38,
+     0.31,
+     0.26,
+     1
+    ]
+   }
+  },
+  {
+   "name": "sharpened",
+   "pbrMetallicRoughness": {
+    "baseColorFactor": [
+     0.62,
+     0.42,
+     0.22,
+     1
+    ],
+    "metallicFactor": 0,
+    "roughnessFactor": 0.8
+   }
+  }
+ ],
+ "meshes": [
+  {
+   "primitives": [
+    {
+     "attributes": {
+      "POSITION": 4,
+      "NORMAL": 5,
+      "TEXCOORD_0": 6
+     },
+     "indices": 7,
+     "material": 0
+    },
+    {
+     "attributes": {
+      "POSITION": 8,
+      "NORMAL": 9,
+      "TEXCOORD_0": 10
+     },
+     "indices": 11,
+     "material": 1
+    }
+   ]
+  }
+ ],
+ "textures": [
+  {
+   "sampler": 0,
+   "source": 0
+  },
+  {
+   "sampler": 0,
+   "source": 1
+  },
+  {
+   "sampler": 0,
+   "source": 2
+  }
+ ],
+ "images": [
+  {
+   "mimeType": "image/jpeg",
+   "name": "dead_quiver_trunk_nor_gl",
+   "uri": "textures/dead_quiver_trunk_nor_gl_1k.jpg"
+  },
+  {
+   "mimeType": "image/jpeg",
+   "name": "dead_quiver_trunk_diff",
+   "uri": "textures/dead_quiver_trunk_diff_1k.jpg"
+  },
+  {
+   "mimeType": "image/jpeg",
+   "name": "dead_quiver_trunk_rough",
+   "uri": "textures/dead_quiver_trunk_arm_1k.jpg"
+  }
+ ],
+ "accessors": [
+  {
+   "bufferView": 0,
+   "componentType": 5126,
+   "count": 9485,
+   "max": [
+    0.13597384095191956,
+    2.005944013595581,
+    0.1370227038860321
+   ],
+   "min": [
+    -0.17049916088581085,
+    0.011838450096547604,
+    -0.13106369972229004
+   ],
+   "type": "VEC3"
+  },
+  {
+   "bufferView": 1,
+   "componentType": 5126,
+   "count": 9485,
+   "type": "VEC3"
+  },
+  {
+   "bufferView": 2,
+   "componentType": 5126,
+   "count": 9485,
+   "type": "VEC2"
+  },
+  {
+   "bufferView": 3,
+   "componentType": 5123,
+   "count": 53934,
+   "type": "SCALAR"
+  },
+  {
+   "bufferView": 4,
+   "componentType": 5126,
+   "count": 1045,
+   "type": "VEC3",
+   "min": [
+    -0.28522602935071173,
+    -0.2937753933144716,
+    -0.28244187185143677
+   ],
+   "max": [
+    0.2931477332681527,
+    0.29348818623655254,
+    0.29351198272056633
+   ]
+  },
+  {
+   "bufferView": 5,
+   "componentType": 5126,
+   "count": 1045,
+   "type": "VEC3"
+  },
+  {
+   "bufferView": 6,
+   "componentType": 5126,
+   "count": 1045,
+   "type": "VEC2"
+  },
+  {
+   "bufferView": 7,
+   "componentType": 5123,
+   "count": 4392,
+   "type": "SCALAR"
+  },
+  {
+   "bufferView": 8,
+   "componentType": 5126,
+   "count": 484,
+   "type": "VEC3",
+   "min": [
+    -0.34876826923359255,
+    -0.3633143816680012,
+    -0.3446941031185588
+   ],
+   "max": [
+    0.36203641229808287,
+    0.36329422678534024,
+    0.36280110845721664
+   ]
+  },
+  {
+   "bufferView": 9,
+   "componentType": 5126,
+   "count": 484,
+   "type": "VEC3"
+  },
+  {
+   "bufferView": 10,
+   "componentType": 5126,
+   "count": 484,
+   "type": "VEC2"
+  },
+  {
+   "bufferView": 11,
+   "componentType": 5123,
+   "count": 1320,
+   "type": "SCALAR"
+  }
+ ],
+ "bufferViews": [
+  {
+   "buffer": 0,
+   "byteLength": 113820,
+   "byteOffset": 0,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteLength": 113820,
+   "byteOffset": 113820,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteLength": 75880,
+   "byteOffset": 227640,
+   "target": 34962
+  },
+  {
+   "buffer": 0,
+   "byteLength": 107868,
+   "byteOffset": 303520,
+   "target": 34963
+  },
+  {
+   "buffer": 1,
+   "byteOffset": 0,
+   "byteLength": 12540
+  },
+  {
+   "buffer": 1,
+   "byteOffset": 12540,
+   "byteLength": 12540
+  },
+  {
+   "buffer": 1,
+   "byteOffset": 25080,
+   "byteLength": 8360
+  },
+  {
+   "buffer": 1,
+   "byteOffset": 33440,
+   "byteLength": 8784
+  },
+  {
+   "buffer": 1,
+   "byteOffset": 42224,
+   "byteLength": 5808
+  },
+  {
+   "buffer": 1,
+   "byteOffset": 48032,
+   "byteLength": 5808
+  },
+  {
+   "buffer": 1,
+   "byteOffset": 53840,
+   "byteLength": 3872
+  },
+  {
+   "buffer": 1,
+   "byteOffset": 57712,
+   "byteLength": 2640
+  }
+ ],
+ "samplers": [
+  {
+   "magFilter": 9729,
+   "minFilter": 9987
+  }
+ ],
+ "buffers": [
+  {
+   "byteLength": 411388,
+   "uri": "dead_quiver_trunk.bin"
+  },
+  {
+   "uri": "spikeball.bin",
+   "byteLength": 60352
+  }
+ ]
+}

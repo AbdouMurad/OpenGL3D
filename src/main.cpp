@@ -1,4 +1,5 @@
 #include "Core/Engine.h"
+#include "SideScroller.h"
 #include <random>
 
 class PlayerController : public Component {
@@ -265,7 +266,6 @@ public:
     BallDisplay() {};
 };
 
-
 class LevelLoader : public Game {
     GameObject* player = nullptr;
 public:
@@ -340,7 +340,8 @@ public:
 };
 
 int main() {
-    LevelLoader game;
+    SideScroller game;
+    //LevelLoader game;
     //BallDisplay game;
     Application app = Application(1920, 1080, "GAME");
     app.Run(game);
