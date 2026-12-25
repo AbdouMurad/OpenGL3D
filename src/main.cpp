@@ -314,8 +314,8 @@ public:
 };
 
 int main() {
-    //LevelLoader game;
-    BallDisplay game;
+    LevelLoader game;
+    //BallDisplay game;
     Application app = Application(1920, 1080, "GAME");
     app.Run(game);
     return 0;
