@@ -1,0 +1,203 @@
+{
+ "asset": {
+  "version": "2.0"
+ },
+ "scene": 0,
+ "scenes": [
+  {
+   "nodes": [
+    0
+   ]
+  }
+ ],
+ "nodes": [
+  {
+   "mesh": 0,
+   "name": "ground_8m_b"
+  }
+ ],
+ "meshes": [
+  {
+   "primitives": [
+    {
+     "attributes": {
+      "POSITION": 0,
+      "NORMAL": 1,
+      "TEXCOORD_0": 2,
+      "TANGENT": 3
+     },
+     "indices": 4,
+     "material": 0
+    },
+    {
+     "attributes": {
+      "POSITION": 0,
+      "NORMAL": 1,
+      "TEXCOORD_0": 2,
+      "TANGENT": 3
+     },
+     "indices": 5,
+     "material": 1
+    }
+   ]
+  }
+ ],
+ "materials": [
+  {
+   "name": "moss",
+   "normalTexture": {
+    "index": 1
+   },
+   "pbrMetallicRoughness": {
+    "baseColorTexture": {
+     "index": 0
+    },
+    "metallicFactor": 0,
+    "metallicRoughnessTexture": {
+     "index": 2
+    }
+   }
+  },
+  {
+   "name": "dirt",
+   "normalTexture": {
+    "index": 4
+   },
+   "pbrMetallicRoughness": {
+    "baseColorTexture": {
+     "index": 3
+    },
+    "metallicFactor": 0,
+    "metallicRoughnessTexture": {
+     "index": 5
+    }
+   }
+  }
+ ],
+ "textures": [
+  {
+   "source": 0
+  },
+  {
+   "source": 1
+  },
+  {
+   "source": 2
+  },
+  {
+   "source": 3
+  },
+  {
+   "source": 4
+  },
+  {
+   "source": 5
+  }
+ ],
+ "images": [
+  {
+   "uri": "forrest_ground_01_diff_1k.jpg"
+  },
+  {
+   "uri": "forrest_ground_01_nor_gl_1k.jpg"
+  },
+  {
+   "uri": "forrest_ground_01_arm_1k.jpg"
+  },
+  {
+   "uri": "forest_ground_04_diff_1k.jpg"
+  },
+  {
+   "uri": "forest_ground_04_nor_gl_1k.jpg"
+  },
+  {
+   "uri": "forest_ground_04_arm_1k.jpg"
+  }
+ ],
+ "accessors": [
+  {
+   "bufferView": 0,
+   "componentType": 5126,
+   "count": 6216,
+   "type": "VEC3",
+   "min": [
+    -0.001286326261045509,
+    -4.625,
+    -1.4
+   ],
+   "max": [
+    8.002715477069339,
+    0.011820072405658683,
+    0.5095442322539434
+   ]
+  },
+  {
+   "bufferView": 1,
+   "componentType": 5126,
+   "count": 6216,
+   "type": "VEC3"
+  },
+  {
+   "bufferView": 2,
+   "componentType": 5126,
+   "count": 6216,
+   "type": "VEC2"
+  },
+  {
+   "bufferView": 3,
+   "componentType": 5126,
+   "count": 6216,
+   "type": "VEC4"
+  },
+  {
+   "bufferView": 4,
+   "componentType": 5123,
+   "count": 11844,
+   "type": "SCALAR"
+  },
+  {
+   "bufferView": 5,
+   "componentType": 5123,
+   "count": 23940,
+   "type": "SCALAR"
+  }
+ ],
+ "bufferViews": [
+  {
+   "buffer": 0,
+   "byteOffset": 0,
+   "byteLength": 74592
+  },
+  {
+   "buffer": 0,
+   "byteOffset": 74592,
+   "byteLength": 74592
+  },
+  {
+   "buffer": 0,
+   "byteOffset": 149184,
+   "byteLength": 49728
+  },
+  {
+   "buffer": 0,
+   "byteOffset": 198912,
+   "byteLength": 99456
+  },
+  {
+   "buffer": 0,
+   "byteOffset": 298368,
+   "byteLength": 23688
+  },
+  {
+   "buffer": 0,
+   "byteOffset": 322056,
+   "byteLength": 47880
+  }
+ ],
+ "buffers": [
+  {
+   "uri": "ground_8m_b.bin",
+   "byteLength": 369936
+  }
+ ]
+}

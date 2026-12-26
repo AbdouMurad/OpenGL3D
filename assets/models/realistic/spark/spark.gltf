@@ -1,0 +1,126 @@
+{
+ "asset": {
+  "version": "2.0"
+ },
+ "scene": 0,
+ "scenes": [
+  {
+   "nodes": [
+    0
+   ]
+  }
+ ],
+ "nodes": [
+  {
+   "mesh": 0,
+   "name": "spark"
+  }
+ ],
+ "meshes": [
+  {
+   "primitives": [
+    {
+     "attributes": {
+      "POSITION": 0,
+      "NORMAL": 1,
+      "TEXCOORD_0": 2
+     },
+     "indices": 3,
+     "material": 0
+    }
+   ]
+  }
+ ],
+ "accessors": [
+  {
+   "bufferView": 0,
+   "componentType": 5126,
+   "count": 20,
+   "type": "VEC3",
+   "min": [
+    -0.085,
+    0.04,
+    -0.085
+   ],
+   "max": [
+    0.085,
+    0.36,
+    0.085
+   ]
+  },
+  {
+   "bufferView": 1,
+   "componentType": 5126,
+   "count": 20,
+   "type": "VEC3"
+  },
+  {
+   "bufferView": 2,
+   "componentType": 5126,
+   "count": 20,
+   "type": "VEC2"
+  },
+  {
+   "bufferView": 3,
+   "componentType": 5123,
+   "count": 48,
+   "type": "SCALAR"
+  }
+ ],
+ "bufferViews": [
+  {
+   "buffer": 0,
+   "byteOffset": 0,
+   "byteLength": 240
+  },
+  {
+   "buffer": 0,
+   "byteOffset": 240,
+   "byteLength": 240
+  },
+  {
+   "buffer": 0,
+   "byteOffset": 480,
+   "byteLength": 160
+  },
+  {
+   "buffer": 0,
+   "byteOffset": 640,
+   "byteLength": 96
+  }
+ ],
+ "buffers": [
+  {
+   "uri": "spark.bin",
+   "byteLength": 736
+  }
+ ],
+ "extensionsUsed": [
+  "KHR_materials_emissive_strength"
+ ],
+ "materials": [
+  {
+   "name": "spark",
+   "emissiveFactor": [
+    1,
+    0.62,
+    0.12
+   ],
+   "pbrMetallicRoughness": {
+    "baseColorFactor": [
+     1,
+     0.7,
+     0.2,
+     1
+    ],
+    "metallicFactor": 0,
+    "roughnessFactor": 0.5
+   },
+   "extensions": {
+    "KHR_materials_emissive_strength": {
+     "emissiveStrength": 1.6
+    }
+   }
+  }
+ ]
+}

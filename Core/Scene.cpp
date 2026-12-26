@@ -29,6 +29,14 @@ GameObject& Scene::GetObject(ObjectHandle id) {
 	throw std::out_of_range("Game Object ID not found");
 }
 
+std::vector<GameObject*> Scene::FindObjects(const std::string& name) {
+	std::vector<GameObject*> result;
+	for (std::unique_ptr<GameObject>& object : objects) {
+		if (object->GetName() == name) result.push_back(object.get());
+	}
+	return result;
+}
+
 void Scene::SetMainCamera(GameObject& camera) {
 	mainCamera = &camera;
 }

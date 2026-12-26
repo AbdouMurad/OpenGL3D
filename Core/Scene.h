@@ -27,6 +27,7 @@ class Scene {
 public:
 	EventBus eventBus;
 	GameObject& GetObject(ObjectHandle id);
+	std::vector<GameObject*> FindObjects(const std::string& name); //every object with this name, empty when there are none
 	GameObject& CreateObject();
 	GameObject& CreateObject(ObjectHandle i);
 

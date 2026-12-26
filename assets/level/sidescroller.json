@@ -1,0 +1,3041 @@
+{
+    "configuration": {
+        "bgColor": [ 0.004, 0.008, 0.02 ]
+    },
+    "objects": [
+        {
+            "name": "camera",
+            "id": 1,
+            "Transform": {
+                "parent": 0,
+                "position": [ 2, 1.6, 7 ],
+                "rotation": [ 0, 0, 0 ],
+                "size": [ 1, 1, 1 ]
+            }
+        },
+        {
+            "name": "player",
+            "id": 2,
+            "Transform": {
+                "parent": 0,
+                "position": [ 1, 0.6, 0 ],
+                "rotation": [ 0, 0, 0 ],
+                "size": [ 0.35, 0.35, 0.35 ]
+            },
+            "Mesh": {
+                "model_name": "ember.gltf"
+            },
+            "RigidBody": {
+                "mass": 1.0,
+                "static": false,
+                "gravity": true,
+                "constraints": []
+            },
+            "Colliders": [
+                {
+                    "type": "sphere",
+                    "offset_position": [ 0.0, 0.0, 0.0 ],
+                    "offset_rotation": [ 0, 0, 0 ],
+                    "radius": 0.175,
+                    "trigger": false
+                }
+            ],
+            "PointLight": {
+                "color": [ 255, 170, 90 ],
+                "intensity": 3,
+                "range": 7
+            }
+        },
+        {
+            "name": "ground",
+            "id": 3,
+            "Transform": {
+                "parent": 0,
+                "position": [ 0, 0, 0 ],
+                "rotation": [ 0, 0, 0 ],
+                "size": [ 1, 1, 1 ]
+            },
+            "Mesh": {
+                "model_name": "realistic/ground/ground_8m.gltf"
+            },
+            "RigidBody": {
+                "mass": 1.0,
+                "static": true,
+                "gravity": false,
+                "constraints": []
+            },
+            "Colliders": [
+                {
+                    "type": "box",
+                    "offset_position": [ 4.0, -0.5, -0.5 ],
+                    "offset_rotation": [ 0, 0, 0 ],
+                    "extent": [ 8, 1, 2 ],
+                    "trigger": false
+                }
+            ]
+        },
+        {
+            "name": "tree",
+            "id": 4,
+            "Transform": {
+                "parent": 0,
+                "position": [ 1.122, -0.1, -1.241 ],
+                "rotation": [ 0, 79, -3 ],
+                "size": [ 1.39, 3.7, 1.39 ]
+            },
+            "Mesh": {
+                "model_name": "realistic/dead_quiver_trunk/trunk_dark.gltf"
+            }
+        },
+        {
+            "name": "rock",
+            "id": 5,
+            "Transform": {
+                "parent": 0,
+                "position": [ 0.372, -0.03, -1.1 ],
+                "rotation": [ 0, 30, 0 ],
+                "size": [ 0.35, 0.35, 0.35 ]
+            },
+            "Mesh": {
+                "model_name": "realistic/rock_moss_set_02/rock_10.gltf"
+            }
+        },
+        {
+            "name": "rock",
+            "id": 6,
+            "Transform": {
+                "parent": 0,
+                "position": [ 0.788, -0.4, 0.56 ],
+                "rotation": [ 0, 88, 0 ],
+                "size": [ 0.44, 0.44, 0.44 ]
+            },
+            "Mesh": {
+                "model_name": "realistic/rock_moss_set_02/rock_10.gltf"
+            }
+        },
+        {
+            "name": "tree",
+            "id": 7,
+            "Transform": {
+                "parent": 0,
+                "position": [ 4.261, -0.1, -1.159 ],
+                "rotation": [ 0, 13, 0 ],
+                "size": [ 1.54, 3.7, 1.54 ]
+            },
+            "Mesh": {
+                "model_name": "realistic/dead_quiver_trunk/trunk_dark.gltf"
+            }
+        },
+        {
+            "name": "rock",
+            "id": 8,
+            "Transform": {
+                "parent": 0,
+                "position": [ 5.011, -0.03, -1.1 ],
+                "rotation": [ 0, 148, 0 ],
+                "size": [ 0.38, 0.38, 0.38 ]
+            },
+            "Mesh": {
+                "model_name": "realistic/rock_moss_set_02/rock_10.gltf"
+            }
+        },
+        {
+            "name": "rock",
+            "id": 9,
+            "Transform": {
+                "parent": 0,
+                "position": [ 4.414, -0.4, 0.56 ],
+                "rotation": [ 0, 44, 0 ],
+                "size": [ 0.47, 0.47, 0.47 ]
+            },
+            "Mesh": {
+                "model_name": "realistic/rock_moss_set_02/rock_10.gltf"
+            }
+        },
+        {
+            "name": "tree",
+            "id": 10,
+            "Transform": {
+                "parent": 0,
+                "position": [ 6.942, -0.1, -1.242 ],
+                "rotation": [ 0, 127, -2 ],
+                "size": [ 1.6, 3.7, 1.6 ]
+            },
+            "Mesh": {
+                "model_name": "realistic/dead_quiver_trunk/trunk_dark.gltf"
+            }
+        },
+        {
+            "name": "rock",
+            "id": 11,
+            "Transform": {
+                "parent": 0,
+                "position": [ 6.192, -0.03, -1.1 ],
+                "rotation": [ 0, 280, 0 ],
+                "size": [ 0.42, 0.42, 0.42 ]
+            },
+            "Mesh": {
+                "model_name": "realistic/rock_moss_set_02/rock_08.gltf"
+            }
+        },
+        {
+            "name": "rock",
+            "id": 12,
+            "Transform": {
+                "parent": 0,
+                "position": [ 7.351, -0.4, 0.56 ],
+                "rotation": [ 0, 293, 0 ],
+                "size": [ 0.38, 0.38, 0.38 ]
+            },
+            "Mesh": {
+                "model_name": "realistic/rock_moss_set_02/rock_10.gltf"
+            }
+        },
+        {
+            "name": "coin",
+            "id": 13,
+            "Transform": {
+                "parent": 0,
+                "position": [ 4, 0.25, 0 ],
+                "rotation": [ 0, 0, 0 ],
+                "size": [ 1, 1, 1 ]
+            },
+            "Mesh": {
+                "model_name": "realistic/spark/spark.gltf"
+            },
+            "Colliders": [
+                {
+                    "type": "box",
+                    "offset_position": [ 0.0, 0.2, 0.0 ],
+                    "offset_rotation": [ 0, 0, 0 ],
+                    "extent": [ 0.4, 0.5, 0.4 ],
+                    "trigger": true
+                }
+            ]
+        },
+        {
+            "name": "coin",
+            "id": 14,
+            "Transform": {
+                "parent": 0,
+                "position": [ 5, 0.25, 0 ],
+                "rotation": [ 0, 0, 0 ],
+                "size": [ 1, 1, 1 ]
+            },
+            "Mesh": {
+                "model_name": "realistic/spark/spark.gltf"
+            },
+            "Colliders": [
+                {
+                    "type": "box",
+                    "offset_position": [ 0.0, 0.2, 0.0 ],
+                    "offset_rotation": [ 0, 0, 0 ],
+                    "extent": [ 0.4, 0.5, 0.4 ],
+                    "trigger": true
+                }
+            ]
+        },
+        {
+            "name": "coin",
+            "id": 15,
+            "Transform": {
+                "parent": 0,
+                "position": [ 6, 0.25, 0 ],
+                "rotation": [ 0, 0, 0 ],
+                "size": [ 1, 1, 1 ]
+            },
+            "Mesh": {
+                "model_name": "realistic/spark/spark.gltf"
+            },
+            "Colliders": [
+                {
+                    "type": "box",
+                    "offset_position": [ 0.0, 0.2, 0.0 ],
+                    "offset_rotation": [ 0, 0, 0 ],
+                    "extent": [ 0.4, 0.5, 0.4 ],
+                    "trigger": true
+                }
+            ]
+        },
+        {
+            "name": "coin",
+            "id": 16,
+            "Transform": {
+                "parent": 0,
+                "position": [ 8.8, 1.0, 0 ],
+                "rotation": [ 0, 0, 0 ],
+                "size": [ 1, 1, 1 ]
+            },
+            "Mesh": {
+                "model_name": "realistic/spark/spark.gltf"
+            },
+            "Colliders": [
+                {
+                    "type": "box",
+                    "offset_position": [ 0.0, 0.2, 0.0 ],
+                    "offset_rotation": [ 0, 0, 0 ],
+                    "extent": [ 0.4, 0.5, 0.4 ],
+                    "trigger": true
+                }
+            ]
+        },
+        {
+            "name": "ground",
+            "id": 17,
+            "Transform": {
+                "parent": 0,
+                "position": [ 9.6, 0, 0 ],
+                "rotation": [ 0, 0, 0 ],
+                "size": [ 1, 1, 1 ]
+            },
+            "Mesh": {
+                "model_name": "realistic/ground/ground_8m_b.gltf"
+            },
+            "RigidBody": {
+                "mass": 1.0,
+                "static": true,
+                "gravity": false,
+                "constraints": []
+            },
+            "Colliders": [
+                {
+                    "type": "box",
+                    "offset_position": [ 4.0, -0.5, -0.5 ],
+                    "offset_rotation": [ 0, 0, 0 ],
+                    "extent": [ 8, 1, 2 ],
+                    "trigger": false
+                }
+            ]
+        },
+        {
+            "name": "tree",
+            "id": 18,
+            "Transform": {
+                "parent": 0,
+                "position": [ 11.097, -0.1, -1.185 ],
+                "rotation": [ 0, 99, 2 ],
+                "size": [ 1.58, 3.7, 1.58 ]
+            },
+            "Mesh": {
+                "model_name": "realistic/dead_quiver_trunk/trunk_dark.gltf"
+            }
+        },
+        {
+            "name": "rock",
+            "id": 19,
+            "Transform": {
+                "parent": 0,
+                "position": [ 11.847, -0.03, -1.1 ],
+                "rotation": [ 0, 231, 0 ],
+                "size": [ 0.44, 0.44, 0.44 ]
+            },
+            "Mesh": {
+                "model_name": "realistic/rock_moss_set_02/rock_12.gltf"
+            }
+        },
+        {
+            "name": "rock",
+            "id": 20,
+            "Transform": {
+                "parent": 0,
+                "position": [ 10.691, -0.4, 0.56 ],
+                "rotation": [ 0, 41, 0 ],
+                "size": [ 0.42, 0.42, 0.42 ]
+            },
+            "Mesh": {
+                "model_name": "realistic/rock_moss_set_02/rock_08.gltf"
+            }
+        },
+        {
+            "name": "tree",
+            "id": 21,
+            "Transform": {
+                "parent": 0,
+                "position": [ 13.237, -0.1, -1.258 ],
+                "rotation": [ 0, 273, 3 ],
+                "size": [ 1.86, 3.7, 1.86 ]
+            },
+            "Mesh": {
+                "model_name": "realistic/dead_quiver_trunk/trunk_dark.gltf"
+            }
+        },
+        {
+            "name": "rock",
+            "id": 22,
+            "Transform": {
+                "parent": 0,
+                "position": [ 13.987, -0.03, -1.1 ],
+                "rotation": [ 0, 34, 0 ],
+                "size": [ 0.37, 0.37, 0.37 ]
+            },
+            "Mesh": {
+                "model_name": "realistic/rock_moss_set_02/rock_09.gltf"
+            }
+        },
+        {
+            "name": "rock",
+            "id": 23,
+            "Transform": {
+                "parent": 0,
+                "position": [ 13.132, -0.4, 0.56 ],
+                "rotation": [ 0, 141, 0 ],
+                "size": [ 0.4, 0.4, 0.4 ]
+            },
+            "Mesh": {
+                "model_name": "realistic/rock_moss_set_02/rock_12.gltf"
+            }
+        },
+        {
+            "name": "tree",
+            "id": 24,
+            "Transform": {
+                "parent": 0,
+                "position": [ 16.014, -0.1, -1.212 ],
+                "rotation": [ 0, 324, 4 ],
+                "size": [ 1.69, 3.7, 1.69 ]
+            },
+            "Mesh": {
+                "model_name": "realistic/dead_quiver_trunk/trunk_dark.gltf"
+            }
+        },
+        {
+            "name": "rock",
+            "id": 25,
+            "Transform": {
+                "parent": 0,
+                "position": [ 15.264, -0.03, -1.1 ],
+                "rotation": [ 0, 31, 0 ],
+                "size": [ 0.49, 0.49, 0.49 ]
+            },
+            "Mesh": {
+                "model_name": "realistic/rock_moss_set_02/rock_08.gltf"
+            }
+        },
+        {
+            "name": "rock",
+            "id": 26,
+            "Transform": {
+                "parent": 0,
+                "position": [ 16.263, -0.4, 0.56 ],
+                "rotation": [ 0, 62, 0 ],
+                "size": [ 0.41, 0.41, 0.41 ]
+            },
+            "Mesh": {
+                "model_name": "realistic/rock_moss_set_02/rock_09.gltf"
+            }
+        },
+        {
+            "name": "checkpoint",
+            "id": 27,
+            "Transform": {
+                "parent": 0,
+                "position": [ 10.3, 0, -0.5 ],
+                "rotation": [ 0, 20, 0 ],
+                "size": [ 1.4, 1.4, 1.4 ]
+            },
+            "Mesh": {
+                "model_name": "realistic/wooden_lantern_01/wooden_lantern_01_1k.gltf"
+            },
+            "Colliders": [
+                {
+                    "type": "box",
+                    "offset_position": [ 0.0, 1.0714, 0.3571 ],
+                    "offset_rotation": [ 0, 0, 0 ],
+                    "extent": [ 0.5, 3, 1.5 ],
+                    "trigger": true
+                }
+            ],
+            "PointLight": {
+                "color": [ 255, 165, 80 ],
+                "intensity": 0,
+                "range": 5
+            }
+        },
+        {
+            "name": "checkpoint_lit",
+            "id": 28,
+            "Transform": {
+                "parent": 0,
+                "position": [ 10.3, 0, -0.5 ],
+                "rotation": [ 0, 20, 0 ],
+                "size": [ 1.401, 1.401, 1.401 ]
+            },
+            "Mesh": {
+                "model_name": "realistic/wooden_lantern_01/lantern_lit.gltf"
+            }
+        },
+        {
+            "name": "spikes",
+            "id": 29,
+            "Transform": {
+                "parent": 0,
+                "position": [ 12.4, 0, 0 ],
+                "rotation": [ 0, 0, 0 ],
+                "size": [ 1, 1, 1 ]
+            },
+            "Mesh": {
+                "model_name": "realistic/dead_quiver_trunk/stakes.gltf"
+            },
+            "Colliders": [
+                {
+                    "type": "box",
+                    "offset_position": [ 0.0, 0.125, 0.0 ],
+                    "offset_rotation": [ 0, 0, 0 ],
+                    "extent": [ 0.45, 0.25, 0.4 ],
+                    "trigger": true
+                }
+            ]
+        },
+        {
+            "name": "spikes",
+            "id": 30,
+            "Transform": {
+                "parent": 0,
+                "position": [ 14.8, 0, 0 ],
+                "rotation": [ 0, 0, 0 ],
+                "size": [ 1, 1, 1 ]
+            },
+            "Mesh": {
+                "model_name": "realistic/dead_quiver_trunk/stakes.gltf"
+            },
+            "Colliders": [
+                {
+                    "type": "box",
+                    "offset_position": [ 0.0, 0.125, 0.0 ],
+                    "offset_rotation": [ 0, 0, 0 ],
+                    "extent": [ 0.45, 0.25, 0.4 ],
+                    "trigger": true
+                }
+            ]
+        },
+        {
+            "name": "spikes",
+            "id": 31,
+            "Transform": {
+                "parent": 0,
+                "position": [ 15.25, 0, 0 ],
+                "rotation": [ 0, 0, 0 ],
+                "size": [ 1, 1, 1 ]
+            },
+            "Mesh": {
+                "model_name": "realistic/dead_quiver_trunk/stakes.gltf"
+            },
+            "Colliders": [
+                {
+                    "type": "box",
+                    "offset_position": [ 0.0, 0.125, 0.0 ],
+                    "offset_rotation": [ 0, 0, 0 ],
+                    "extent": [ 0.45, 0.25, 0.4 ],
+                    "trigger": true
+                }
+            ]
+        },
+        {
+            "name": "coin",
+            "id": 32,
+            "Transform": {
+                "parent": 0,
+                "position": [ 13.6, 0.25, 0 ],
+                "rotation": [ 0, 0, 0 ],
+                "size": [ 1, 1, 1 ]
+            },
+            "Mesh": {
+                "model_name": "realistic/spark/spark.gltf"
+            },
+            "Colliders": [
+                {
+                    "type": "box",
+                    "offset_position": [ 0.0, 0.2, 0.0 ],
+                    "offset_rotation": [ 0, 0, 0 ],
+                    "extent": [ 0.4, 0.5, 0.4 ],
+                    "trigger": true
+                }
+            ]
+        },
+        {
+            "name": "coin",
+            "id": 33,
+            "Transform": {
+                "parent": 0,
+                "position": [ 15.0, 1.0, 0 ],
+                "rotation": [ 0, 0, 0 ],
+                "size": [ 1, 1, 1 ]
+            },
+            "Mesh": {
+                "model_name": "realistic/spark/spark.gltf"
+            },
+            "Colliders": [
+                {
+                    "type": "box",
+                    "offset_position": [ 0.0, 0.2, 0.0 ],
+                    "offset_rotation": [ 0, 0, 0 ],
+                    "extent": [ 0.4, 0.5, 0.4 ],
+                    "trigger": true
+                }
+            ]
+        },
+        {
+            "name": "pillar",
+            "id": 34,
+            "Transform": {
+                "parent": 0,
+                "position": [ 19.2, 0.4, 0 ],
+                "rotation": [ 0, 0, 0 ],
+                "size": [ 1, 1, 1 ]
+            },
+            "Mesh": {
+                "model_name": "realistic/ground/pillar_1_2.gltf"
+            },
+            "RigidBody": {
+                "mass": 1.0,
+                "static": true,
+                "gravity": false,
+                "constraints": []
+            },
+            "Colliders": [
+                {
+                    "type": "box",
+                    "offset_position": [ 0.6, -0.5, 0.0 ],
+                    "offset_rotation": [ 0, 0, 0 ],
+                    "extent": [ 1.2, 1, 1.2 ],
+                    "trigger": false
+                }
+            ]
+        },
+        {
+            "name": "pillar",
+            "id": 35,
+            "Transform": {
+                "parent": 0,
+                "position": [ 22.0, 0.9, 0 ],
+                "rotation": [ 0, 0, 0 ],
+                "size": [ 1, 1, 1 ]
+            },
+            "Mesh": {
+                "model_name": "realistic/ground/pillar_1_2.gltf"
+            },
+            "RigidBody": {
+                "mass": 1.0,
+                "static": true,
+                "gravity": false,
+                "constraints": []
+            },
+            "Colliders": [
+                {
+                    "type": "box",
+                    "offset_position": [ 0.6, -0.5, 0.0 ],
+                    "offset_rotation": [ 0, 0, 0 ],
+                    "extent": [ 1.2, 1, 1.2 ],
+                    "trigger": false
+                }
+            ]
+        },
+        {
+            "name": "pillar",
+            "id": 36,
+            "Transform": {
+                "parent": 0,
+                "position": [ 24.8, 1.5, 0 ],
+                "rotation": [ 0, 0, 0 ],
+                "size": [ 1, 1, 1 ]
+            },
+            "Mesh": {
+                "model_name": "realistic/ground/pillar_1_2.gltf"
+            },
+            "RigidBody": {
+                "mass": 1.0,
+                "static": true,
+                "gravity": false,
+                "constraints": []
+            },
+            "Colliders": [
+                {
+                    "type": "box",
+                    "offset_position": [ 0.6, -0.5, 0.0 ],
+                    "offset_rotation": [ 0, 0, 0 ],
+                    "extent": [ 1.2, 1, 1.2 ],
+                    "trigger": false
+                }
+            ]
+        },
+        {
+            "name": "coin",
+            "id": 37,
+            "Transform": {
+                "parent": 0,
+                "position": [ 19.8, 0.7, 0 ],
+                "rotation": [ 0, 0, 0 ],
+                "size": [ 1, 1, 1 ]
+            },
+            "Mesh": {
+                "model_name": "realistic/spark/spark.gltf"
+            },
+            "Colliders": [
+                {
+                    "type": "box",
+                    "offset_position": [ 0.0, 0.2, 0.0 ],
+                    "offset_rotation": [ 0, 0, 0 ],
+                    "extent": [ 0.4, 0.5, 0.4 ],
+                    "trigger": true
+                }
+            ]
+        },
+        {
+            "name": "coin",
+            "id": 38,
+            "Transform": {
+                "parent": 0,
+                "position": [ 24.0, 1.9, 0 ],
+                "rotation": [ 0, 0, 0 ],
+                "size": [ 1, 1, 1 ]
+            },
+            "Mesh": {
+                "model_name": "realistic/spark/spark.gltf"
+            },
+            "Colliders": [
+                {
+                    "type": "box",
+                    "offset_position": [ 0.0, 0.2, 0.0 ],
+                    "offset_rotation": [ 0, 0, 0 ],
+                    "extent": [ 0.4, 0.5, 0.4 ],
+                    "trigger": true
+                }
+            ]
+        },
+        {
+            "name": "coin",
+            "id": 39,
+            "Transform": {
+                "parent": 0,
+                "position": [ 26.7, 2.2, 0 ],
+                "rotation": [ 0, 0, 0 ],
+                "size": [ 1, 1, 1 ]
+            },
+            "Mesh": {
+                "model_name": "realistic/spark/spark.gltf"
+            },
+            "Colliders": [
+                {
+                    "type": "box",
+                    "offset_position": [ 0.0, 0.2, 0.0 ],
+                    "offset_rotation": [ 0, 0, 0 ],
+                    "extent": [ 0.4, 0.5, 0.4 ],
+                    "trigger": true
+                }
+            ]
+        },
+        {
+            "name": "ground",
+            "id": 40,
+            "Transform": {
+                "parent": 0,
+                "position": [ 27.4, 1.2, 0 ],
+                "rotation": [ 0, 0, 0 ],
+                "size": [ 1, 1, 1 ]
+            },
+            "Mesh": {
+                "model_name": "realistic/ground/ground_8m.gltf"
+            },
+            "RigidBody": {
+                "mass": 1.0,
+                "static": true,
+                "gravity": false,
+                "constraints": []
+            },
+            "Colliders": [
+                {
+                    "type": "box",
+                    "offset_position": [ 4.0, -0.5, -0.5 ],
+                    "offset_rotation": [ 0, 0, 0 ],
+                    "extent": [ 8, 1, 2 ],
+                    "trigger": false
+                }
+            ]
+        },
+        {
+            "name": "tree",
+            "id": 41,
+            "Transform": {
+                "parent": 0,
+                "position": [ 28.598, 1.1, -1.231 ],
+                "rotation": [ 0, 21, 1 ],
+                "size": [ 1.46, 3.7, 1.46 ]
+            },
+            "Mesh": {
+                "model_name": "realistic/dead_quiver_trunk/trunk_dark.gltf"
+            }
+        },
+        {
+            "name": "rock",
+            "id": 42,
+            "Transform": {
+                "parent": 0,
+                "position": [ 27.848, 1.17, -1.1 ],
+                "rotation": [ 0, 345, 0 ],
+                "size": [ 0.48, 0.48, 0.48 ]
+            },
+            "Mesh": {
+                "model_name": "realistic/rock_moss_set_02/rock_10.gltf"
+            }
+        },
+        {
+            "name": "rock",
+            "id": 43,
+            "Transform": {
+                "parent": 0,
+                "position": [ 29.15, 0.8, 0.56 ],
+                "rotation": [ 0, 164, 0 ],
+                "size": [ 0.38, 0.38, 0.38 ]
+            },
+            "Mesh": {
+                "model_name": "realistic/rock_moss_set_02/rock_10.gltf"
+            }
+        },
+        {
+            "name": "tree",
+            "id": 44,
+            "Transform": {
+                "parent": 0,
+                "position": [ 31.773, 1.1, -1.238 ],
+                "rotation": [ 0, 317, -3 ],
+                "size": [ 2.0, 3.7, 2.0 ]
+            },
+            "Mesh": {
+                "model_name": "realistic/dead_quiver_trunk/trunk_dark.gltf"
+            }
+        },
+        {
+            "name": "rock",
+            "id": 45,
+            "Transform": {
+                "parent": 0,
+                "position": [ 32.523, 1.17, -1.1 ],
+                "rotation": [ 0, 149, 0 ],
+                "size": [ 0.44, 0.44, 0.44 ]
+            },
+            "Mesh": {
+                "model_name": "realistic/rock_moss_set_02/rock_12.gltf"
+            }
+        },
+        {
+            "name": "rock",
+            "id": 46,
+            "Transform": {
+                "parent": 0,
+                "position": [ 31.337, 0.8, 0.56 ],
+                "rotation": [ 0, 169, 0 ],
+                "size": [ 0.43, 0.43, 0.43 ]
+            },
+            "Mesh": {
+                "model_name": "realistic/rock_moss_set_02/rock_09.gltf"
+            }
+        },
+        {
+            "name": "tree",
+            "id": 47,
+            "Transform": {
+                "parent": 0,
+                "position": [ 34.125, 1.1, -1.232 ],
+                "rotation": [ 0, 186, 1 ],
+                "size": [ 1.63, 3.7, 1.63 ]
+            },
+            "Mesh": {
+                "model_name": "realistic/dead_quiver_trunk/trunk_dark.gltf"
+            }
+        },
+        {
+            "name": "rock",
+            "id": 48,
+            "Transform": {
+                "parent": 0,
+                "position": [ 34.875, 1.17, -1.1 ],
+                "rotation": [ 0, 106, 0 ],
+                "size": [ 0.44, 0.44, 0.44 ]
+            },
+            "Mesh": {
+                "model_name": "realistic/rock_moss_set_02/rock_12.gltf"
+            }
+        },
+        {
+            "name": "rock",
+            "id": 49,
+            "Transform": {
+                "parent": 0,
+                "position": [ 34.034, 0.8, 0.56 ],
+                "rotation": [ 0, 31, 0 ],
+                "size": [ 0.4, 0.4, 0.4 ]
+            },
+            "Mesh": {
+                "model_name": "realistic/rock_moss_set_02/rock_08.gltf"
+            }
+        },
+        {
+            "name": "checkpoint",
+            "id": 50,
+            "Transform": {
+                "parent": 0,
+                "position": [ 28.1, 1.2, -0.5 ],
+                "rotation": [ 0, 20, 0 ],
+                "size": [ 1.4, 1.4, 1.4 ]
+            },
+            "Mesh": {
+                "model_name": "realistic/wooden_lantern_01/wooden_lantern_01_1k.gltf"
+            },
+            "Colliders": [
+                {
+                    "type": "box",
+                    "offset_position": [ 0.0, 1.0714, 0.3571 ],
+                    "offset_rotation": [ 0, 0, 0 ],
+                    "extent": [ 0.5, 3, 1.5 ],
+                    "trigger": true
+                }
+            ],
+            "PointLight": {
+                "color": [ 255, 165, 80 ],
+                "intensity": 0,
+                "range": 5
+            }
+        },
+        {
+            "name": "checkpoint_lit",
+            "id": 51,
+            "Transform": {
+                "parent": 0,
+                "position": [ 28.1, 1.2, -0.5 ],
+                "rotation": [ 0, 20, 0 ],
+                "size": [ 1.401, 1.401, 1.401 ]
+            },
+            "Mesh": {
+                "model_name": "realistic/wooden_lantern_01/lantern_lit.gltf"
+            }
+        },
+        {
+            "name": "roller",
+            "id": 52,
+            "Transform": {
+                "parent": 0,
+                "position": [ 31.6, 1.56, 0 ],
+                "rotation": [ 0, 0, 0 ],
+                "size": [ 1, 1, 1 ]
+            },
+            "Mesh": {
+                "model_name": "realistic/dead_quiver_trunk/spikeball.gltf"
+            },
+            "Colliders": [
+                {
+                    "type": "sphere",
+                    "offset_position": [ 0.0, 0.0, 0.0 ],
+                    "offset_rotation": [ 0, 0, 0 ],
+                    "radius": 0.27,
+                    "trigger": true
+                }
+            ],
+            "Motion": {
+                "offset": [ 1.9, 0, 0 ],
+                "period": 4.6,
+                "phase": 0
+            }
+        },
+        {
+            "name": "coin",
+            "id": 53,
+            "Transform": {
+                "parent": 0,
+                "position": [ 31.6, 2.2, 0 ],
+                "rotation": [ 0, 0, 0 ],
+                "size": [ 1, 1, 1 ]
+            },
+            "Mesh": {
+                "model_name": "realistic/spark/spark.gltf"
+            },
+            "Colliders": [
+                {
+                    "type": "box",
+                    "offset_position": [ 0.0, 0.2, 0.0 ],
+                    "offset_rotation": [ 0, 0, 0 ],
+                    "extent": [ 0.4, 0.5, 0.4 ],
+                    "trigger": true
+                }
+            ]
+        },
+        {
+            "name": "coin",
+            "id": 54,
+            "Transform": {
+                "parent": 0,
+                "position": [ 34.6, 1.5, 0 ],
+                "rotation": [ 0, 0, 0 ],
+                "size": [ 1, 1, 1 ]
+            },
+            "Mesh": {
+                "model_name": "realistic/spark/spark.gltf"
+            },
+            "Colliders": [
+                {
+                    "type": "box",
+                    "offset_position": [ 0.0, 0.2, 0.0 ],
+                    "offset_rotation": [ 0, 0, 0 ],
+                    "extent": [ 0.4, 0.5, 0.4 ],
+                    "trigger": true
+                }
+            ]
+        },
+        {
+            "name": "platform",
+            "id": 55,
+            "Transform": {
+                "parent": 0,
+                "position": [ 38.3, 1.2, 0 ],
+                "rotation": [ 0, 0, 0 ],
+                "size": [ 1, 1, 1 ]
+            },
+            "Mesh": {
+                "model_name": "realistic/dead_quiver_trunk/raft.gltf"
+            },
+            "RigidBody": {
+                "mass": 1.0,
+                "static": true,
+                "gravity": false,
+                "constraints": []
+            },
+            "Colliders": [
+                {
+                    "type": "box",
+                    "offset_position": [ 0.0, -0.15, 0.0 ],
+                    "offset_rotation": [ 0, 0, 0 ],
+                    "extent": [ 1.6, 0.3, 1 ],
+                    "trigger": false
+                }
+            ],
+            "Motion": {
+                "offset": [ 1, 0, 0 ],
+                "period": 4.5,
+                "phase": 0
+            }
+        },
+        {
+            "name": "pillar",
+            "id": 56,
+            "Transform": {
+                "parent": 0,
+                "position": [ 41.4, 1.2, 0 ],
+                "rotation": [ 0, 0, 0 ],
+                "size": [ 1, 1, 1 ]
+            },
+            "Mesh": {
+                "model_name": "realistic/ground/pillar_1_2.gltf"
+            },
+            "RigidBody": {
+                "mass": 1.0,
+                "static": true,
+                "gravity": false,
+                "constraints": []
+            },
+            "Colliders": [
+                {
+                    "type": "box",
+                    "offset_position": [ 0.6, -0.5, 0.0 ],
+                    "offset_rotation": [ 0, 0, 0 ],
+                    "extent": [ 1.2, 1, 1.2 ],
+                    "trigger": false
+                }
+            ]
+        },
+        {
+            "name": "platform",
+            "id": 57,
+            "Transform": {
+                "parent": 0,
+                "position": [ 44.6, 1.9, 0 ],
+                "rotation": [ 0, 0, 0 ],
+                "size": [ 1, 1, 1 ]
+            },
+            "Mesh": {
+                "model_name": "realistic/dead_quiver_trunk/raft.gltf"
+            },
+            "RigidBody": {
+                "mass": 1.0,
+                "static": true,
+                "gravity": false,
+                "constraints": []
+            },
+            "Colliders": [
+                {
+                    "type": "box",
+                    "offset_position": [ 0.0, -0.15, 0.0 ],
+                    "offset_rotation": [ 0, 0, 0 ],
+                    "extent": [ 1.6, 0.3, 1 ],
+                    "trigger": false
+                }
+            ],
+            "Motion": {
+                "offset": [ 0, 0.7, 0 ],
+                "period": 4.0,
+                "phase": 0
+            }
+        },
+        {
+            "name": "coin",
+            "id": 58,
+            "Transform": {
+                "parent": 0,
+                "position": [ 38.3, 1.6, 0 ],
+                "rotation": [ 0, 0, 0 ],
+                "size": [ 1, 1, 1 ]
+            },
+            "Mesh": {
+                "model_name": "realistic/spark/spark.gltf"
+            },
+            "Colliders": [
+                {
+                    "type": "box",
+                    "offset_position": [ 0.0, 0.2, 0.0 ],
+                    "offset_rotation": [ 0, 0, 0 ],
+                    "extent": [ 0.4, 0.5, 0.4 ],
+                    "trigger": true
+                }
+            ]
+        },
+        {
+            "name": "coin",
+            "id": 59,
+            "Transform": {
+                "parent": 0,
+                "position": [ 42, 1.5, 0 ],
+                "rotation": [ 0, 0, 0 ],
+                "size": [ 1, 1, 1 ]
+            },
+            "Mesh": {
+                "model_name": "realistic/spark/spark.gltf"
+            },
+            "Colliders": [
+                {
+                    "type": "box",
+                    "offset_position": [ 0.0, 0.2, 0.0 ],
+                    "offset_rotation": [ 0, 0, 0 ],
+                    "extent": [ 0.4, 0.5, 0.4 ],
+                    "trigger": true
+                }
+            ]
+        },
+        {
+            "name": "coin",
+            "id": 60,
+            "Transform": {
+                "parent": 0,
+                "position": [ 46.3, 3.1, 0 ],
+                "rotation": [ 0, 0, 0 ],
+                "size": [ 1, 1, 1 ]
+            },
+            "Mesh": {
+                "model_name": "realistic/spark/spark.gltf"
+            },
+            "Colliders": [
+                {
+                    "type": "box",
+                    "offset_position": [ 0.0, 0.2, 0.0 ],
+                    "offset_rotation": [ 0, 0, 0 ],
+                    "extent": [ 0.4, 0.5, 0.4 ],
+                    "trigger": true
+                }
+            ]
+        },
+        {
+            "name": "ground",
+            "id": 61,
+            "Transform": {
+                "parent": 0,
+                "position": [ 47.2, 2.4, 0 ],
+                "rotation": [ 0, 0, 0 ],
+                "size": [ 1, 1, 1 ]
+            },
+            "Mesh": {
+                "model_name": "realistic/ground/ground_5m.gltf"
+            },
+            "RigidBody": {
+                "mass": 1.0,
+                "static": true,
+                "gravity": false,
+                "constraints": []
+            },
+            "Colliders": [
+                {
+                    "type": "box",
+                    "offset_position": [ 2.5, -0.5, -0.5 ],
+                    "offset_rotation": [ 0, 0, 0 ],
+                    "extent": [ 5, 1, 2 ],
+                    "trigger": false
+                }
+            ]
+        },
+        {
+            "name": "tree",
+            "id": 62,
+            "Transform": {
+                "parent": 0,
+                "position": [ 48.094, 2.3, -1.198 ],
+                "rotation": [ 0, 76, -4 ],
+                "size": [ 1.45, 3.7, 1.45 ]
+            },
+            "Mesh": {
+                "model_name": "realistic/dead_quiver_trunk/trunk_dark.gltf"
+            }
+        },
+        {
+            "name": "rock",
+            "id": 63,
+            "Transform": {
+                "parent": 0,
+                "position": [ 48.844, 2.37, -1.1 ],
+                "rotation": [ 0, 18, 0 ],
+                "size": [ 0.44, 0.44, 0.44 ]
+            },
+            "Mesh": {
+                "model_name": "realistic/rock_moss_set_02/rock_10.gltf"
+            }
+        },
+        {
+            "name": "rock",
+            "id": 64,
+            "Transform": {
+                "parent": 0,
+                "position": [ 47.641, 2.0, 0.56 ],
+                "rotation": [ 0, 333, 0 ],
+                "size": [ 0.44, 0.44, 0.44 ]
+            },
+            "Mesh": {
+                "model_name": "realistic/rock_moss_set_02/rock_12.gltf"
+            }
+        },
+        {
+            "name": "tree",
+            "id": 65,
+            "Transform": {
+                "parent": 0,
+                "position": [ 51.34, 2.3, -1.264 ],
+                "rotation": [ 0, 210, 3 ],
+                "size": [ 1.73, 3.7, 1.73 ]
+            },
+            "Mesh": {
+                "model_name": "realistic/dead_quiver_trunk/trunk_dark.gltf"
+            }
+        },
+        {
+            "name": "rock",
+            "id": 66,
+            "Transform": {
+                "parent": 0,
+                "position": [ 50.59, 2.37, -1.1 ],
+                "rotation": [ 0, 127, 0 ],
+                "size": [ 0.38, 0.38, 0.38 ]
+            },
+            "Mesh": {
+                "model_name": "realistic/rock_moss_set_02/rock_12.gltf"
+            }
+        },
+        {
+            "name": "rock",
+            "id": 67,
+            "Transform": {
+                "parent": 0,
+                "position": [ 51.517, 2.0, 0.56 ],
+                "rotation": [ 0, 255, 0 ],
+                "size": [ 0.43, 0.43, 0.43 ]
+            },
+            "Mesh": {
+                "model_name": "realistic/rock_moss_set_02/rock_09.gltf"
+            }
+        },
+        {
+            "name": "checkpoint",
+            "id": 68,
+            "Transform": {
+                "parent": 0,
+                "position": [ 47.9, 2.4, -0.5 ],
+                "rotation": [ 0, 20, 0 ],
+                "size": [ 1.4, 1.4, 1.4 ]
+            },
+            "Mesh": {
+                "model_name": "realistic/wooden_lantern_01/wooden_lantern_01_1k.gltf"
+            },
+            "Colliders": [
+                {
+                    "type": "box",
+                    "offset_position": [ 0.0, 1.0714, 0.3571 ],
+                    "offset_rotation": [ 0, 0, 0 ],
+                    "extent": [ 0.5, 3, 1.5 ],
+                    "trigger": true
+                }
+            ],
+            "PointLight": {
+                "color": [ 255, 165, 80 ],
+                "intensity": 0,
+                "range": 5
+            }
+        },
+        {
+            "name": "checkpoint_lit",
+            "id": 69,
+            "Transform": {
+                "parent": 0,
+                "position": [ 47.9, 2.4, -0.5 ],
+                "rotation": [ 0, 20, 0 ],
+                "size": [ 1.401, 1.401, 1.401 ]
+            },
+            "Mesh": {
+                "model_name": "realistic/wooden_lantern_01/lantern_lit.gltf"
+            }
+        },
+        {
+            "name": "spikes",
+            "id": 70,
+            "Transform": {
+                "parent": 0,
+                "position": [ 50.2, 2.4, 0 ],
+                "rotation": [ 0, 0, 0 ],
+                "size": [ 1, 1, 1 ]
+            },
+            "Mesh": {
+                "model_name": "realistic/dead_quiver_trunk/stakes.gltf"
+            },
+            "Colliders": [
+                {
+                    "type": "box",
+                    "offset_position": [ 0.0, 0.125, 0.0 ],
+                    "offset_rotation": [ 0, 0, 0 ],
+                    "extent": [ 0.45, 0.25, 0.4 ],
+                    "trigger": true
+                }
+            ]
+        },
+        {
+            "name": "pillar",
+            "id": 71,
+            "Transform": {
+                "parent": 0,
+                "position": [ 54.0, 1.6, 0 ],
+                "rotation": [ 0, 0, 0 ],
+                "size": [ 1, 1, 1 ]
+            },
+            "Mesh": {
+                "model_name": "realistic/ground/pillar_0_8.gltf"
+            },
+            "RigidBody": {
+                "mass": 1.0,
+                "static": true,
+                "gravity": false,
+                "constraints": []
+            },
+            "Colliders": [
+                {
+                    "type": "box",
+                    "offset_position": [ 0.4, -0.5, 0.0 ],
+                    "offset_rotation": [ 0, 0, 0 ],
+                    "extent": [ 0.8, 1, 1.2 ],
+                    "trigger": false
+                }
+            ]
+        },
+        {
+            "name": "pillar",
+            "id": 72,
+            "Transform": {
+                "parent": 0,
+                "position": [ 56.8, 2.2, 0 ],
+                "rotation": [ 0, 0, 0 ],
+                "size": [ 1, 1, 1 ]
+            },
+            "Mesh": {
+                "model_name": "realistic/ground/pillar_0_8.gltf"
+            },
+            "RigidBody": {
+                "mass": 1.0,
+                "static": true,
+                "gravity": false,
+                "constraints": []
+            },
+            "Colliders": [
+                {
+                    "type": "box",
+                    "offset_position": [ 0.4, -0.5, 0.0 ],
+                    "offset_rotation": [ 0, 0, 0 ],
+                    "extent": [ 0.8, 1, 1.2 ],
+                    "trigger": false
+                }
+            ]
+        },
+        {
+            "name": "pillar",
+            "id": 73,
+            "Transform": {
+                "parent": 0,
+                "position": [ 59.6, 1.4, 0 ],
+                "rotation": [ 0, 0, 0 ],
+                "size": [ 1, 1, 1 ]
+            },
+            "Mesh": {
+                "model_name": "realistic/ground/pillar_0_8.gltf"
+            },
+            "RigidBody": {
+                "mass": 1.0,
+                "static": true,
+                "gravity": false,
+                "constraints": []
+            },
+            "Colliders": [
+                {
+                    "type": "box",
+                    "offset_position": [ 0.4, -0.5, 0.0 ],
+                    "offset_rotation": [ 0, 0, 0 ],
+                    "extent": [ 0.8, 1, 1.2 ],
+                    "trigger": false
+                }
+            ]
+        },
+        {
+            "name": "coin",
+            "id": 74,
+            "Transform": {
+                "parent": 0,
+                "position": [ 54.4, 1.9, 0 ],
+                "rotation": [ 0, 0, 0 ],
+                "size": [ 1, 1, 1 ]
+            },
+            "Mesh": {
+                "model_name": "realistic/spark/spark.gltf"
+            },
+            "Colliders": [
+                {
+                    "type": "box",
+                    "offset_position": [ 0.0, 0.2, 0.0 ],
+                    "offset_rotation": [ 0, 0, 0 ],
+                    "extent": [ 0.4, 0.5, 0.4 ],
+                    "trigger": true
+                }
+            ]
+        },
+        {
+            "name": "coin",
+            "id": 75,
+            "Transform": {
+                "parent": 0,
+                "position": [ 57.2, 2.5, 0 ],
+                "rotation": [ 0, 0, 0 ],
+                "size": [ 1, 1, 1 ]
+            },
+            "Mesh": {
+                "model_name": "realistic/spark/spark.gltf"
+            },
+            "Colliders": [
+                {
+                    "type": "box",
+                    "offset_position": [ 0.0, 0.2, 0.0 ],
+                    "offset_rotation": [ 0, 0, 0 ],
+                    "extent": [ 0.4, 0.5, 0.4 ],
+                    "trigger": true
+                }
+            ]
+        },
+        {
+            "name": "coin",
+            "id": 76,
+            "Transform": {
+                "parent": 0,
+                "position": [ 61.2, 2.1, 0 ],
+                "rotation": [ 0, 0, 0 ],
+                "size": [ 1, 1, 1 ]
+            },
+            "Mesh": {
+                "model_name": "realistic/spark/spark.gltf"
+            },
+            "Colliders": [
+                {
+                    "type": "box",
+                    "offset_position": [ 0.0, 0.2, 0.0 ],
+                    "offset_rotation": [ 0, 0, 0 ],
+                    "extent": [ 0.4, 0.5, 0.4 ],
+                    "trigger": true
+                }
+            ]
+        },
+        {
+            "name": "ground",
+            "id": 77,
+            "Transform": {
+                "parent": 0,
+                "position": [ 62.2, 0.6, 0 ],
+                "rotation": [ 0, 0, 0 ],
+                "size": [ 1, 1, 1 ]
+            },
+            "Mesh": {
+                "model_name": "realistic/ground/ground_8m_b.gltf"
+            },
+            "RigidBody": {
+                "mass": 1.0,
+                "static": true,
+                "gravity": false,
+                "constraints": []
+            },
+            "Colliders": [
+                {
+                    "type": "box",
+                    "offset_position": [ 4.0, -0.5, -0.5 ],
+                    "offset_rotation": [ 0, 0, 0 ],
+                    "extent": [ 8, 1, 2 ],
+                    "trigger": false
+                }
+            ]
+        },
+        {
+            "name": "tree",
+            "id": 78,
+            "Transform": {
+                "parent": 0,
+                "position": [ 63.284, 0.5, -1.262 ],
+                "rotation": [ 0, 269, -1 ],
+                "size": [ 1.33, 3.7, 1.33 ]
+            },
+            "Mesh": {
+                "model_name": "realistic/dead_quiver_trunk/trunk_dark.gltf"
+            }
+        },
+        {
+            "name": "rock",
+            "id": 79,
+            "Transform": {
+                "parent": 0,
+                "position": [ 62.534, 0.57, -1.1 ],
+                "rotation": [ 0, 72, 0 ],
+                "size": [ 0.41, 0.41, 0.41 ]
+            },
+            "Mesh": {
+                "model_name": "realistic/rock_moss_set_02/rock_10.gltf"
+            }
+        },
+        {
+            "name": "rock",
+            "id": 80,
+            "Transform": {
+                "parent": 0,
+                "position": [ 63.074, 0.2, 0.56 ],
+                "rotation": [ 0, 289, 0 ],
+                "size": [ 0.49, 0.49, 0.49 ]
+            },
+            "Mesh": {
+                "model_name": "realistic/rock_moss_set_02/rock_10.gltf"
+            }
+        },
+        {
+            "name": "tree",
+            "id": 81,
+            "Transform": {
+                "parent": 0,
+                "position": [ 65.893, 0.5, -1.156 ],
+                "rotation": [ 0, 334, -4 ],
+                "size": [ 1.81, 3.7, 1.81 ]
+            },
+            "Mesh": {
+                "model_name": "realistic/dead_quiver_trunk/trunk_dark.gltf"
+            }
+        },
+        {
+            "name": "rock",
+            "id": 82,
+            "Transform": {
+                "parent": 0,
+                "position": [ 66.643, 0.57, -1.1 ],
+                "rotation": [ 0, 107, 0 ],
+                "size": [ 0.41, 0.41, 0.41 ]
+            },
+            "Mesh": {
+                "model_name": "realistic/rock_moss_set_02/rock_12.gltf"
+            }
+        },
+        {
+            "name": "rock",
+            "id": 83,
+            "Transform": {
+                "parent": 0,
+                "position": [ 66.409, 0.2, 0.56 ],
+                "rotation": [ 0, 172, 0 ],
+                "size": [ 0.45, 0.45, 0.45 ]
+            },
+            "Mesh": {
+                "model_name": "realistic/rock_moss_set_02/rock_09.gltf"
+            }
+        },
+        {
+            "name": "tree",
+            "id": 84,
+            "Transform": {
+                "parent": 0,
+                "position": [ 68.704, 0.5, -1.165 ],
+                "rotation": [ 0, 161, 2 ],
+                "size": [ 1.72, 3.7, 1.72 ]
+            },
+            "Mesh": {
+                "model_name": "realistic/dead_quiver_trunk/trunk_dark.gltf"
+            }
+        },
+        {
+            "name": "rock",
+            "id": 85,
+            "Transform": {
+                "parent": 0,
+                "position": [ 67.954, 0.57, -1.1 ],
+                "rotation": [ 0, 173, 0 ],
+                "size": [ 0.45, 0.45, 0.45 ]
+            },
+            "Mesh": {
+                "model_name": "realistic/rock_moss_set_02/rock_10.gltf"
+            }
+        },
+        {
+            "name": "rock",
+            "id": 86,
+            "Transform": {
+                "parent": 0,
+                "position": [ 69.211, 0.2, 0.56 ],
+                "rotation": [ 0, 143, 0 ],
+                "size": [ 0.49, 0.49, 0.49 ]
+            },
+            "Mesh": {
+                "model_name": "realistic/rock_moss_set_02/rock_08.gltf"
+            }
+        },
+        {
+            "name": "checkpoint",
+            "id": 87,
+            "Transform": {
+                "parent": 0,
+                "position": [ 62.9, 0.6, -0.5 ],
+                "rotation": [ 0, 20, 0 ],
+                "size": [ 1.4, 1.4, 1.4 ]
+            },
+            "Mesh": {
+                "model_name": "realistic/wooden_lantern_01/wooden_lantern_01_1k.gltf"
+            },
+            "Colliders": [
+                {
+                    "type": "box",
+                    "offset_position": [ 0.0, 1.0714, 0.3571 ],
+                    "offset_rotation": [ 0, 0, 0 ],
+                    "extent": [ 0.5, 3, 1.5 ],
+                    "trigger": true
+                }
+            ],
+            "PointLight": {
+                "color": [ 255, 165, 80 ],
+                "intensity": 0,
+                "range": 5
+            }
+        },
+        {
+            "name": "checkpoint_lit",
+            "id": 88,
+            "Transform": {
+                "parent": 0,
+                "position": [ 62.9, 0.6, -0.5 ],
+                "rotation": [ 0, 20, 0 ],
+                "size": [ 1.401, 1.401, 1.401 ]
+            },
+            "Mesh": {
+                "model_name": "realistic/wooden_lantern_01/lantern_lit.gltf"
+            }
+        },
+        {
+            "name": "spikes",
+            "id": 89,
+            "Transform": {
+                "parent": 0,
+                "position": [ 64.6, 0.6, 0 ],
+                "rotation": [ 0, 0, 0 ],
+                "size": [ 1, 1, 1 ]
+            },
+            "Mesh": {
+                "model_name": "realistic/dead_quiver_trunk/stakes.gltf"
+            },
+            "Colliders": [
+                {
+                    "type": "box",
+                    "offset_position": [ 0.0, 0.125, 0.0 ],
+                    "offset_rotation": [ 0, 0, 0 ],
+                    "extent": [ 0.45, 0.25, 0.4 ],
+                    "trigger": true
+                }
+            ]
+        },
+        {
+            "name": "roller",
+            "id": 90,
+            "Transform": {
+                "parent": 0,
+                "position": [ 67.8, 0.96, 0 ],
+                "rotation": [ 0, 0, 0 ],
+                "size": [ 1, 1, 1 ]
+            },
+            "Mesh": {
+                "model_name": "realistic/dead_quiver_trunk/spikeball.gltf"
+            },
+            "Colliders": [
+                {
+                    "type": "sphere",
+                    "offset_position": [ 0.0, 0.0, 0.0 ],
+                    "offset_rotation": [ 0, 0, 0 ],
+                    "radius": 0.27,
+                    "trigger": true
+                }
+            ],
+            "Motion": {
+                "offset": [ 1.5, 0, 0 ],
+                "period": 3.6,
+                "phase": 0
+            }
+        },
+        {
+            "name": "coin",
+            "id": 91,
+            "Transform": {
+                "parent": 0,
+                "position": [ 65.6, 0.9, 0 ],
+                "rotation": [ 0, 0, 0 ],
+                "size": [ 1, 1, 1 ]
+            },
+            "Mesh": {
+                "model_name": "realistic/spark/spark.gltf"
+            },
+            "Colliders": [
+                {
+                    "type": "box",
+                    "offset_position": [ 0.0, 0.2, 0.0 ],
+                    "offset_rotation": [ 0, 0, 0 ],
+                    "extent": [ 0.4, 0.5, 0.4 ],
+                    "trigger": true
+                }
+            ]
+        },
+        {
+            "name": "coin",
+            "id": 92,
+            "Transform": {
+                "parent": 0,
+                "position": [ 67.7, 1.7, 0 ],
+                "rotation": [ 0, 0, 0 ],
+                "size": [ 1, 1, 1 ]
+            },
+            "Mesh": {
+                "model_name": "realistic/spark/spark.gltf"
+            },
+            "Colliders": [
+                {
+                    "type": "box",
+                    "offset_position": [ 0.0, 0.2, 0.0 ],
+                    "offset_rotation": [ 0, 0, 0 ],
+                    "extent": [ 0.4, 0.5, 0.4 ],
+                    "trigger": true
+                }
+            ]
+        },
+        {
+            "name": "platform",
+            "id": 93,
+            "Transform": {
+                "parent": 0,
+                "position": [ 72.2, 0.9, 0 ],
+                "rotation": [ 0, 0, 0 ],
+                "size": [ 1, 1, 1 ]
+            },
+            "Mesh": {
+                "model_name": "realistic/dead_quiver_trunk/raft.gltf"
+            },
+            "RigidBody": {
+                "mass": 1.0,
+                "static": true,
+                "gravity": false,
+                "constraints": []
+            },
+            "Colliders": [
+                {
+                    "type": "box",
+                    "offset_position": [ 0.0, -0.15, 0.0 ],
+                    "offset_rotation": [ 0, 0, 0 ],
+                    "extent": [ 1.6, 0.3, 1 ],
+                    "trigger": false
+                }
+            ],
+            "Motion": {
+                "offset": [ 0, 0.8, 0 ],
+                "period": 4.0,
+                "phase": 0
+            }
+        },
+        {
+            "name": "platform",
+            "id": 94,
+            "Transform": {
+                "parent": 0,
+                "position": [ 76, 1.0, 0 ],
+                "rotation": [ 0, 0, 0 ],
+                "size": [ 1, 1, 1 ]
+            },
+            "Mesh": {
+                "model_name": "realistic/dead_quiver_trunk/raft.gltf"
+            },
+            "RigidBody": {
+                "mass": 1.0,
+                "static": true,
+                "gravity": false,
+                "constraints": []
+            },
+            "Colliders": [
+                {
+                    "type": "box",
+                    "offset_position": [ 0.0, -0.15, 0.0 ],
+                    "offset_rotation": [ 0, 0, 0 ],
+                    "extent": [ 1.6, 0.3, 1 ],
+                    "trigger": false
+                }
+            ],
+            "Motion": {
+                "offset": [ 1.1, 0, 0 ],
+                "period": 4.0,
+                "phase": 0.25
+            }
+        },
+        {
+            "name": "pillar",
+            "id": 95,
+            "Transform": {
+                "parent": 0,
+                "position": [ 79.2, 1.2, 0 ],
+                "rotation": [ 0, 0, 0 ],
+                "size": [ 1, 1, 1 ]
+            },
+            "Mesh": {
+                "model_name": "realistic/ground/pillar_0_8.gltf"
+            },
+            "RigidBody": {
+                "mass": 1.0,
+                "static": true,
+                "gravity": false,
+                "constraints": []
+            },
+            "Colliders": [
+                {
+                    "type": "box",
+                    "offset_position": [ 0.4, -0.5, 0.0 ],
+                    "offset_rotation": [ 0, 0, 0 ],
+                    "extent": [ 0.8, 1, 1.2 ],
+                    "trigger": false
+                }
+            ]
+        },
+        {
+            "name": "coin",
+            "id": 96,
+            "Transform": {
+                "parent": 0,
+                "position": [ 72.2, 2.1, 0 ],
+                "rotation": [ 0, 0, 0 ],
+                "size": [ 1, 1, 1 ]
+            },
+            "Mesh": {
+                "model_name": "realistic/spark/spark.gltf"
+            },
+            "Colliders": [
+                {
+                    "type": "box",
+                    "offset_position": [ 0.0, 0.2, 0.0 ],
+                    "offset_rotation": [ 0, 0, 0 ],
+                    "extent": [ 0.4, 0.5, 0.4 ],
+                    "trigger": true
+                }
+            ]
+        },
+        {
+            "name": "coin",
+            "id": 97,
+            "Transform": {
+                "parent": 0,
+                "position": [ 76, 1.4, 0 ],
+                "rotation": [ 0, 0, 0 ],
+                "size": [ 1, 1, 1 ]
+            },
+            "Mesh": {
+                "model_name": "realistic/spark/spark.gltf"
+            },
+            "Colliders": [
+                {
+                    "type": "box",
+                    "offset_position": [ 0.0, 0.2, 0.0 ],
+                    "offset_rotation": [ 0, 0, 0 ],
+                    "extent": [ 0.4, 0.5, 0.4 ],
+                    "trigger": true
+                }
+            ]
+        },
+        {
+            "name": "coin",
+            "id": 98,
+            "Transform": {
+                "parent": 0,
+                "position": [ 79.6, 1.5, 0 ],
+                "rotation": [ 0, 0, 0 ],
+                "size": [ 1, 1, 1 ]
+            },
+            "Mesh": {
+                "model_name": "realistic/spark/spark.gltf"
+            },
+            "Colliders": [
+                {
+                    "type": "box",
+                    "offset_position": [ 0.0, 0.2, 0.0 ],
+                    "offset_rotation": [ 0, 0, 0 ],
+                    "extent": [ 0.4, 0.5, 0.4 ],
+                    "trigger": true
+                }
+            ]
+        },
+        {
+            "name": "ground",
+            "id": 99,
+            "Transform": {
+                "parent": 0,
+                "position": [ 82, 0.4, 0 ],
+                "rotation": [ 0, 0, 0 ],
+                "size": [ 1, 1, 1 ]
+            },
+            "Mesh": {
+                "model_name": "realistic/ground/ground_8m.gltf"
+            },
+            "RigidBody": {
+                "mass": 1.0,
+                "static": true,
+                "gravity": false,
+                "constraints": []
+            },
+            "Colliders": [
+                {
+                    "type": "box",
+                    "offset_position": [ 4.0, -0.5, -0.5 ],
+                    "offset_rotation": [ 0, 0, 0 ],
+                    "extent": [ 8, 1, 2 ],
+                    "trigger": false
+                }
+            ]
+        },
+        {
+            "name": "tree",
+            "id": 100,
+            "Transform": {
+                "parent": 0,
+                "position": [ 83.703, 0.3, -1.293 ],
+                "rotation": [ 0, 317, -2 ],
+                "size": [ 1.9, 3.7, 1.9 ]
+            },
+            "Mesh": {
+                "model_name": "realistic/dead_quiver_trunk/trunk_dark.gltf"
+            }
+        },
+        {
+            "name": "rock",
+            "id": 101,
+            "Transform": {
+                "parent": 0,
+                "position": [ 84.453, 0.37, -1.1 ],
+                "rotation": [ 0, 85, 0 ],
+                "size": [ 0.45, 0.45, 0.45 ]
+            },
+            "Mesh": {
+                "model_name": "realistic/rock_moss_set_02/rock_08.gltf"
+            }
+        },
+        {
+            "name": "rock",
+            "id": 102,
+            "Transform": {
+                "parent": 0,
+                "position": [ 83.928, 0.0, 0.56 ],
+                "rotation": [ 0, 206, 0 ],
+                "size": [ 0.44, 0.44, 0.44 ]
+            },
+            "Mesh": {
+                "model_name": "realistic/rock_moss_set_02/rock_12.gltf"
+            }
+        },
+        {
+            "name": "tree",
+            "id": 103,
+            "Transform": {
+                "parent": 0,
+                "position": [ 86.342, 0.3, -1.3 ],
+                "rotation": [ 0, 80, -4 ],
+                "size": [ 1.5, 3.7, 1.5 ]
+            },
+            "Mesh": {
+                "model_name": "realistic/dead_quiver_trunk/trunk_dark.gltf"
+            }
+        },
+        {
+            "name": "rock",
+            "id": 104,
+            "Transform": {
+                "parent": 0,
+                "position": [ 87.092, 0.37, -1.1 ],
+                "rotation": [ 0, 113, 0 ],
+                "size": [ 0.37, 0.37, 0.37 ]
+            },
+            "Mesh": {
+                "model_name": "realistic/rock_moss_set_02/rock_12.gltf"
+            }
+        },
+        {
+            "name": "rock",
+            "id": 105,
+            "Transform": {
+                "parent": 0,
+                "position": [ 86.403, 0.0, 0.56 ],
+                "rotation": [ 0, 82, 0 ],
+                "size": [ 0.49, 0.49, 0.49 ]
+            },
+            "Mesh": {
+                "model_name": "realistic/rock_moss_set_02/rock_09.gltf"
+            }
+        },
+        {
+            "name": "tree",
+            "id": 106,
+            "Transform": {
+                "parent": 0,
+                "position": [ 88.804, 0.3, -1.166 ],
+                "rotation": [ 0, 241, 4 ],
+                "size": [ 1.6, 3.7, 1.6 ]
+            },
+            "Mesh": {
+                "model_name": "realistic/dead_quiver_trunk/trunk_dark.gltf"
+            }
+        },
+        {
+            "name": "rock",
+            "id": 107,
+            "Transform": {
+                "parent": 0,
+                "position": [ 89.554, 0.37, -1.1 ],
+                "rotation": [ 0, 356, 0 ],
+                "size": [ 0.35, 0.35, 0.35 ]
+            },
+            "Mesh": {
+                "model_name": "realistic/rock_moss_set_02/rock_08.gltf"
+            }
+        },
+        {
+            "name": "rock",
+            "id": 108,
+            "Transform": {
+                "parent": 0,
+                "position": [ 88.917, 0.0, 0.56 ],
+                "rotation": [ 0, 311, 0 ],
+                "size": [ 0.44, 0.44, 0.44 ]
+            },
+            "Mesh": {
+                "model_name": "realistic/rock_moss_set_02/rock_10.gltf"
+            }
+        },
+        {
+            "name": "checkpoint",
+            "id": 109,
+            "Transform": {
+                "parent": 0,
+                "position": [ 82.7, 0.4, -0.5 ],
+                "rotation": [ 0, 20, 0 ],
+                "size": [ 1.4, 1.4, 1.4 ]
+            },
+            "Mesh": {
+                "model_name": "realistic/wooden_lantern_01/wooden_lantern_01_1k.gltf"
+            },
+            "Colliders": [
+                {
+                    "type": "box",
+                    "offset_position": [ 0.0, 1.0714, 0.3571 ],
+                    "offset_rotation": [ 0, 0, 0 ],
+                    "extent": [ 0.5, 3, 1.5 ],
+                    "trigger": true
+                }
+            ],
+            "PointLight": {
+                "color": [ 255, 165, 80 ],
+                "intensity": 0,
+                "range": 5
+            }
+        },
+        {
+            "name": "checkpoint_lit",
+            "id": 110,
+            "Transform": {
+                "parent": 0,
+                "position": [ 82.7, 0.4, -0.5 ],
+                "rotation": [ 0, 20, 0 ],
+                "size": [ 1.401, 1.401, 1.401 ]
+            },
+            "Mesh": {
+                "model_name": "realistic/wooden_lantern_01/lantern_lit.gltf"
+            }
+        },
+        {
+            "name": "spikes",
+            "id": 111,
+            "Transform": {
+                "parent": 0,
+                "position": [ 85, 0.4, 0 ],
+                "rotation": [ 0, 0, 0 ],
+                "size": [ 1, 1, 1 ]
+            },
+            "Mesh": {
+                "model_name": "realistic/dead_quiver_trunk/stakes.gltf"
+            },
+            "Colliders": [
+                {
+                    "type": "box",
+                    "offset_position": [ 0.0, 0.125, 0.0 ],
+                    "offset_rotation": [ 0, 0, 0 ],
+                    "extent": [ 0.45, 0.25, 0.4 ],
+                    "trigger": true
+                }
+            ]
+        },
+        {
+            "name": "spikes",
+            "id": 112,
+            "Transform": {
+                "parent": 0,
+                "position": [ 85.5, 0.4, 0 ],
+                "rotation": [ 0, 0, 0 ],
+                "size": [ 1, 1, 1 ]
+            },
+            "Mesh": {
+                "model_name": "realistic/dead_quiver_trunk/stakes.gltf"
+            },
+            "Colliders": [
+                {
+                    "type": "box",
+                    "offset_position": [ 0.0, 0.125, 0.0 ],
+                    "offset_rotation": [ 0, 0, 0 ],
+                    "extent": [ 0.45, 0.25, 0.4 ],
+                    "trigger": true
+                }
+            ]
+        },
+        {
+            "name": "spikes",
+            "id": 113,
+            "Transform": {
+                "parent": 0,
+                "position": [ 86, 0.4, 0 ],
+                "rotation": [ 0, 0, 0 ],
+                "size": [ 1, 1, 1 ]
+            },
+            "Mesh": {
+                "model_name": "realistic/dead_quiver_trunk/stakes.gltf"
+            },
+            "Colliders": [
+                {
+                    "type": "box",
+                    "offset_position": [ 0.0, 0.125, 0.0 ],
+                    "offset_rotation": [ 0, 0, 0 ],
+                    "extent": [ 0.45, 0.25, 0.4 ],
+                    "trigger": true
+                }
+            ]
+        },
+        {
+            "name": "coin",
+            "id": 114,
+            "Transform": {
+                "parent": 0,
+                "position": [ 85.5, 1.4, 0 ],
+                "rotation": [ 0, 0, 0 ],
+                "size": [ 1, 1, 1 ]
+            },
+            "Mesh": {
+                "model_name": "realistic/spark/spark.gltf"
+            },
+            "Colliders": [
+                {
+                    "type": "box",
+                    "offset_position": [ 0.0, 0.2, 0.0 ],
+                    "offset_rotation": [ 0, 0, 0 ],
+                    "extent": [ 0.4, 0.5, 0.4 ],
+                    "trigger": true
+                }
+            ]
+        },
+        {
+            "name": "goal",
+            "id": 115,
+            "Transform": {
+                "parent": 0,
+                "position": [ 88.7, 0.4, -0.35 ],
+                "rotation": [ 0, 20, 0 ],
+                "size": [ 3.5, 3.5, 3.5 ]
+            },
+            "Mesh": {
+                "model_name": "realistic/wooden_lantern_01/wooden_lantern_01_1k.gltf"
+            },
+            "Colliders": [
+                {
+                    "type": "box",
+                    "offset_position": [ 0.0, 0.4286, 0.1 ],
+                    "offset_rotation": [ 0, 0, 0 ],
+                    "extent": [ 0.8, 3, 1.5 ],
+                    "trigger": true
+                }
+            ]
+        },
+        {
+            "name": "goal_lit",
+            "id": 116,
+            "Transform": {
+                "parent": 0,
+                "position": [ 88.7, 0.4, -0.35 ],
+                "rotation": [ 0, 20, 0 ],
+                "size": [ 3.501, 3.501, 3.501 ]
+            },
+            "Mesh": {
+                "model_name": "realistic/wooden_lantern_01/lantern_lit.gltf"
+            },
+            "PointLight": {
+                "color": [ 255, 170, 80 ],
+                "intensity": 5,
+                "range": 14
+            }
+        },
+        {
+            "name": "stump",
+            "id": 117,
+            "Transform": {
+                "parent": 0,
+                "position": [ 5.1, 0.03, -0.98 ],
+                "rotation": [ 0, 40, 0 ],
+                "size": [ 0.62, 0.62, 0.62 ]
+            },
+            "Mesh": {
+                "model_name": "realistic/tree_stump_01/tree_stump_01_1k.gltf"
+            }
+        },
+        {
+            "name": "tree",
+            "id": 118,
+            "Transform": {
+                "parent": 0,
+                "position": [ -6, -5, -6.363 ],
+                "rotation": [ 0, 40, 3 ],
+                "size": [ 2.58, 7.2, 2.58 ]
+            },
+            "Mesh": {
+                "model_name": "realistic/dead_quiver_trunk/trunk_dark.gltf"
+            }
+        },
+        {
+            "name": "tree",
+            "id": 119,
+            "Transform": {
+                "parent": 0,
+                "position": [ -3.152, -5, -5.355 ],
+                "rotation": [ 0, 38, -4 ],
+                "size": [ 1.92, 7.2, 1.92 ]
+            },
+            "Mesh": {
+                "model_name": "realistic/dead_quiver_trunk/trunk_dark.gltf"
+            }
+        },
+        {
+            "name": "tree",
+            "id": 120,
+            "Transform": {
+                "parent": 0,
+                "position": [ -0.216, -5, -5.822 ],
+                "rotation": [ 0, 159, 1 ],
+                "size": [ 2.14, 7.2, 2.14 ]
+            },
+            "Mesh": {
+                "model_name": "realistic/dead_quiver_trunk/trunk_dark.gltf"
+            }
+        },
+        {
+            "name": "tree",
+            "id": 121,
+            "Transform": {
+                "parent": 0,
+                "position": [ 1.558, -5, -3.311 ],
+                "rotation": [ 0, 48, -4 ],
+                "size": [ 2.18, 7.2, 2.18 ]
+            },
+            "Mesh": {
+                "model_name": "realistic/dead_quiver_trunk/trunk_dark.gltf"
+            }
+        },
+        {
+            "name": "tree",
+            "id": 122,
+            "Transform": {
+                "parent": 0,
+                "position": [ 3.141, -5, -3.578 ],
+                "rotation": [ 0, 262, 1 ],
+                "size": [ 2.37, 7.2, 2.37 ]
+            },
+            "Mesh": {
+                "model_name": "realistic/dead_quiver_trunk/trunk_dark.gltf"
+            }
+        },
+        {
+            "name": "tree",
+            "id": 123,
+            "Transform": {
+                "parent": 0,
+                "position": [ 5.206, -5, -5.034 ],
+                "rotation": [ 0, 321, -2 ],
+                "size": [ 2.5, 7.2, 2.5 ]
+            },
+            "Mesh": {
+                "model_name": "realistic/dead_quiver_trunk/trunk_dark.gltf"
+            }
+        },
+        {
+            "name": "tree",
+            "id": 124,
+            "Transform": {
+                "parent": 0,
+                "position": [ 7.625, -5, -4.92 ],
+                "rotation": [ 0, 60, 3 ],
+                "size": [ 2.8, 7.2, 2.8 ]
+            },
+            "Mesh": {
+                "model_name": "realistic/dead_quiver_trunk/trunk_dark.gltf"
+            }
+        },
+        {
+            "name": "tree",
+            "id": 125,
+            "Transform": {
+                "parent": 0,
+                "position": [ 9.293, -5, -5.918 ],
+                "rotation": [ 0, 76, 0 ],
+                "size": [ 2.72, 7.2, 2.72 ]
+            },
+            "Mesh": {
+                "model_name": "realistic/dead_quiver_trunk/trunk_dark.gltf"
+            }
+        },
+        {
+            "name": "tree",
+            "id": 126,
+            "Transform": {
+                "parent": 0,
+                "position": [ 11.484, -5, -4.712 ],
+                "rotation": [ 0, 2, -3 ],
+                "size": [ 1.97, 7.2, 1.97 ]
+            },
+            "Mesh": {
+                "model_name": "realistic/dead_quiver_trunk/trunk_dark.gltf"
+            }
+        },
+        {
+            "name": "tree",
+            "id": 127,
+            "Transform": {
+                "parent": 0,
+                "position": [ 12.893, -5, -4.702 ],
+                "rotation": [ 0, 249, 4 ],
+                "size": [ 1.94, 7.2, 1.94 ]
+            },
+            "Mesh": {
+                "model_name": "realistic/dead_quiver_trunk/trunk_dark.gltf"
+            }
+        },
+        {
+            "name": "tree",
+            "id": 128,
+            "Transform": {
+                "parent": 0,
+                "position": [ 15.068, -5, -5.69 ],
+                "rotation": [ 0, 150, 0 ],
+                "size": [ 1.61, 7.2, 1.61 ]
+            },
+            "Mesh": {
+                "model_name": "realistic/dead_quiver_trunk/trunk_dark.gltf"
+            }
+        },
+        {
+            "name": "tree",
+            "id": 129,
+            "Transform": {
+                "parent": 0,
+                "position": [ 16.834, -5, -3.649 ],
+                "rotation": [ 0, 0, 5 ],
+                "size": [ 1.75, 7.2, 1.75 ]
+            },
+            "Mesh": {
+                "model_name": "realistic/dead_quiver_trunk/trunk_dark.gltf"
+            }
+        },
+        {
+            "name": "tree",
+            "id": 130,
+            "Transform": {
+                "parent": 0,
+                "position": [ 18.319, -5, -4.705 ],
+                "rotation": [ 0, 239, 4 ],
+                "size": [ 2.77, 7.2, 2.77 ]
+            },
+            "Mesh": {
+                "model_name": "realistic/dead_quiver_trunk/trunk_dark.gltf"
+            }
+        },
+        {
+            "name": "tree",
+            "id": 131,
+            "Transform": {
+                "parent": 0,
+                "position": [ 20.208, -5, -3.903 ],
+                "rotation": [ 0, 313, 4 ],
+                "size": [ 2.71, 7.2, 2.71 ]
+            },
+            "Mesh": {
+                "model_name": "realistic/dead_quiver_trunk/trunk_dark.gltf"
+            }
+        },
+        {
+            "name": "tree",
+            "id": 132,
+            "Transform": {
+                "parent": 0,
+                "position": [ 22.315, -5, -3.956 ],
+                "rotation": [ 0, 185, 5 ],
+                "size": [ 1.7, 7.2, 1.7 ]
+            },
+            "Mesh": {
+                "model_name": "realistic/dead_quiver_trunk/trunk_dark.gltf"
+            }
+        },
+        {
+            "name": "tree",
+            "id": 133,
+            "Transform": {
+                "parent": 0,
+                "position": [ 24.26, -5, -4.501 ],
+                "rotation": [ 0, 345, 4 ],
+                "size": [ 2.11, 7.2, 2.11 ]
+            },
+            "Mesh": {
+                "model_name": "realistic/dead_quiver_trunk/trunk_dark.gltf"
+            }
+        },
+        {
+            "name": "tree",
+            "id": 134,
+            "Transform": {
+                "parent": 0,
+                "position": [ 25.944, -5, -5.272 ],
+                "rotation": [ 0, 294, 0 ],
+                "size": [ 2.76, 7.2, 2.76 ]
+            },
+            "Mesh": {
+                "model_name": "realistic/dead_quiver_trunk/trunk_dark.gltf"
+            }
+        },
+        {
+            "name": "tree",
+            "id": 135,
+            "Transform": {
+                "parent": 0,
+                "position": [ 28.424, -5, -6.246 ],
+                "rotation": [ 0, 330, -3 ],
+                "size": [ 2.74, 7.2, 2.74 ]
+            },
+            "Mesh": {
+                "model_name": "realistic/dead_quiver_trunk/trunk_dark.gltf"
+            }
+        },
+        {
+            "name": "tree",
+            "id": 136,
+            "Transform": {
+                "parent": 0,
+                "position": [ 30.351, -5, -5.924 ],
+                "rotation": [ 0, 11, 4 ],
+                "size": [ 2.02, 7.2, 2.02 ]
+            },
+            "Mesh": {
+                "model_name": "realistic/dead_quiver_trunk/trunk_dark.gltf"
+            }
+        },
+        {
+            "name": "tree",
+            "id": 137,
+            "Transform": {
+                "parent": 0,
+                "position": [ 31.783, -5, -3.762 ],
+                "rotation": [ 0, 183, -4 ],
+                "size": [ 2.83, 7.2, 2.83 ]
+            },
+            "Mesh": {
+                "model_name": "realistic/dead_quiver_trunk/trunk_dark.gltf"
+            }
+        },
+        {
+            "name": "tree",
+            "id": 138,
+            "Transform": {
+                "parent": 0,
+                "position": [ 33.437, -5, -4.866 ],
+                "rotation": [ 0, 293, -4 ],
+                "size": [ 2.32, 7.2, 2.32 ]
+            },
+            "Mesh": {
+                "model_name": "realistic/dead_quiver_trunk/trunk_dark.gltf"
+            }
+        },
+        {
+            "name": "tree",
+            "id": 139,
+            "Transform": {
+                "parent": 0,
+                "position": [ 36.053, -5, -6.114 ],
+                "rotation": [ 0, 333, 2 ],
+                "size": [ 2.86, 7.2, 2.86 ]
+            },
+            "Mesh": {
+                "model_name": "realistic/dead_quiver_trunk/trunk_dark.gltf"
+            }
+        },
+        {
+            "name": "tree",
+            "id": 140,
+            "Transform": {
+                "parent": 0,
+                "position": [ 38.534, -5, -4.461 ],
+                "rotation": [ 0, 338, -1 ],
+                "size": [ 2.54, 7.2, 2.54 ]
+            },
+            "Mesh": {
+                "model_name": "realistic/dead_quiver_trunk/trunk_dark.gltf"
+            }
+        },
+        {
+            "name": "tree",
+            "id": 141,
+            "Transform": {
+                "parent": 0,
+                "position": [ 41.298, -5, -3.593 ],
+                "rotation": [ 0, 121, 2 ],
+                "size": [ 2.46, 7.2, 2.46 ]
+            },
+            "Mesh": {
+                "model_name": "realistic/dead_quiver_trunk/trunk_dark.gltf"
+            }
+        },
+        {
+            "name": "tree",
+            "id": 142,
+            "Transform": {
+                "parent": 0,
+                "position": [ 43.824, -5, -5.74 ],
+                "rotation": [ 0, 167, 3 ],
+                "size": [ 1.93, 7.2, 1.93 ]
+            },
+            "Mesh": {
+                "model_name": "realistic/dead_quiver_trunk/trunk_dark.gltf"
+            }
+        },
+        {
+            "name": "tree",
+            "id": 143,
+            "Transform": {
+                "parent": 0,
+                "position": [ 46.227, -5, -3.533 ],
+                "rotation": [ 0, 204, 3 ],
+                "size": [ 2.9, 7.2, 2.9 ]
+            },
+            "Mesh": {
+                "model_name": "realistic/dead_quiver_trunk/trunk_dark.gltf"
+            }
+        },
+        {
+            "name": "tree",
+            "id": 144,
+            "Transform": {
+                "parent": 0,
+                "position": [ 48.268, -5, -5.564 ],
+                "rotation": [ 0, 210, 4 ],
+                "size": [ 2.64, 7.2, 2.64 ]
+            },
+            "Mesh": {
+                "model_name": "realistic/dead_quiver_trunk/trunk_dark.gltf"
+            }
+        },
+        {
+            "name": "tree",
+            "id": 145,
+            "Transform": {
+                "parent": 0,
+                "position": [ 49.689, -5, -4.717 ],
+                "rotation": [ 0, 354, 3 ],
+                "size": [ 1.76, 7.2, 1.76 ]
+            },
+            "Mesh": {
+                "model_name": "realistic/dead_quiver_trunk/trunk_dark.gltf"
+            }
+        },
+        {
+            "name": "tree",
+            "id": 146,
+            "Transform": {
+                "parent": 0,
+                "position": [ 52.073, -5, -3.361 ],
+                "rotation": [ 0, 319, -5 ],
+                "size": [ 2.01, 7.2, 2.01 ]
+            },
+            "Mesh": {
+                "model_name": "realistic/dead_quiver_trunk/trunk_dark.gltf"
+            }
+        },
+        {
+            "name": "tree",
+            "id": 147,
+            "Transform": {
+                "parent": 0,
+                "position": [ 53.722, -5, -3.286 ],
+                "rotation": [ 0, 322, 0 ],
+                "size": [ 1.59, 7.2, 1.59 ]
+            },
+            "Mesh": {
+                "model_name": "realistic/dead_quiver_trunk/trunk_dark.gltf"
+            }
+        },
+        {
+            "name": "tree",
+            "id": 148,
+            "Transform": {
+                "parent": 0,
+                "position": [ 56.089, -5, -6.199 ],
+                "rotation": [ 0, 132, 2 ],
+                "size": [ 1.94, 7.2, 1.94 ]
+            },
+            "Mesh": {
+                "model_name": "realistic/dead_quiver_trunk/trunk_dark.gltf"
+            }
+        },
+        {
+            "name": "tree",
+            "id": 149,
+            "Transform": {
+                "parent": 0,
+                "position": [ 57.844, -5, -3.555 ],
+                "rotation": [ 0, 33, -3 ],
+                "size": [ 2.8, 7.2, 2.8 ]
+            },
+            "Mesh": {
+                "model_name": "realistic/dead_quiver_trunk/trunk_dark.gltf"
+            }
+        },
+        {
+            "name": "tree",
+            "id": 150,
+            "Transform": {
+                "parent": 0,
+                "position": [ 60.722, -5, -6.062 ],
+                "rotation": [ 0, 24, -3 ],
+                "size": [ 1.6, 7.2, 1.6 ]
+            },
+            "Mesh": {
+                "model_name": "realistic/dead_quiver_trunk/trunk_dark.gltf"
+            }
+        },
+        {
+            "name": "tree",
+            "id": 151,
+            "Transform": {
+                "parent": 0,
+                "position": [ 62.759, -5, -4.452 ],
+                "rotation": [ 0, 275, -1 ],
+                "size": [ 2.31, 7.2, 2.31 ]
+            },
+            "Mesh": {
+                "model_name": "realistic/dead_quiver_trunk/trunk_dark.gltf"
+            }
+        },
+        {
+            "name": "tree",
+            "id": 152,
+            "Transform": {
+                "parent": 0,
+                "position": [ 64.189, -5, -4.021 ],
+                "rotation": [ 0, 105, -5 ],
+                "size": [ 1.84, 7.2, 1.84 ]
+            },
+            "Mesh": {
+                "model_name": "realistic/dead_quiver_trunk/trunk_dark.gltf"
+            }
+        },
+        {
+            "name": "tree",
+            "id": 153,
+            "Transform": {
+                "parent": 0,
+                "position": [ 67.107, -5, -5.607 ],
+                "rotation": [ 0, 329, -1 ],
+                "size": [ 1.61, 7.2, 1.61 ]
+            },
+            "Mesh": {
+                "model_name": "realistic/dead_quiver_trunk/trunk_dark.gltf"
+            }
+        },
+        {
+            "name": "tree",
+            "id": 154,
+            "Transform": {
+                "parent": 0,
+                "position": [ 69.483, -5, -5.931 ],
+                "rotation": [ 0, 76, 5 ],
+                "size": [ 2.38, 7.2, 2.38 ]
+            },
+            "Mesh": {
+                "model_name": "realistic/dead_quiver_trunk/trunk_dark.gltf"
+            }
+        },
+        {
+            "name": "tree",
+            "id": 155,
+            "Transform": {
+                "parent": 0,
+                "position": [ 71.547, -5, -4.16 ],
+                "rotation": [ 0, 41, 3 ],
+                "size": [ 1.68, 7.2, 1.68 ]
+            },
+            "Mesh": {
+                "model_name": "realistic/dead_quiver_trunk/trunk_dark.gltf"
+            }
+        },
+        {
+            "name": "tree",
+            "id": 156,
+            "Transform": {
+                "parent": 0,
+                "position": [ 73.53, -5, -3.594 ],
+                "rotation": [ 0, 79, 3 ],
+                "size": [ 1.5, 7.2, 1.5 ]
+            },
+            "Mesh": {
+                "model_name": "realistic/dead_quiver_trunk/trunk_dark.gltf"
+            }
+        },
+        {
+            "name": "tree",
+            "id": 157,
+            "Transform": {
+                "parent": 0,
+                "position": [ 75.589, -5, -5.516 ],
+                "rotation": [ 0, 259, -4 ],
+                "size": [ 1.8, 7.2, 1.8 ]
+            },
+            "Mesh": {
+                "model_name": "realistic/dead_quiver_trunk/trunk_dark.gltf"
+            }
+        },
+        {
+            "name": "tree",
+            "id": 158,
+            "Transform": {
+                "parent": 0,
+                "position": [ 77.591, -5, -3.564 ],
+                "rotation": [ 0, 263, 1 ],
+                "size": [ 1.73, 7.2, 1.73 ]
+            },
+            "Mesh": {
+                "model_name": "realistic/dead_quiver_trunk/trunk_dark.gltf"
+            }
+        },
+        {
+            "name": "tree",
+            "id": 159,
+            "Transform": {
+                "parent": 0,
+                "position": [ 79.85, -5, -5.178 ],
+                "rotation": [ 0, 87, 1 ],
+                "size": [ 1.92, 7.2, 1.92 ]
+            },
+            "Mesh": {
+                "model_name": "realistic/dead_quiver_trunk/trunk_dark.gltf"
+            }
+        },
+        {
+            "name": "tree",
+            "id": 160,
+            "Transform": {
+                "parent": 0,
+                "position": [ 81.349, -5, -5.581 ],
+                "rotation": [ 0, 346, -5 ],
+                "size": [ 2.87, 7.2, 2.87 ]
+            },
+            "Mesh": {
+                "model_name": "realistic/dead_quiver_trunk/trunk_dark.gltf"
+            }
+        },
+        {
+            "name": "tree",
+            "id": 161,
+            "Transform": {
+                "parent": 0,
+                "position": [ 83.236, -5, -6.217 ],
+                "rotation": [ 0, 59, 4 ],
+                "size": [ 2.61, 7.2, 2.61 ]
+            },
+            "Mesh": {
+                "model_name": "realistic/dead_quiver_trunk/trunk_dark.gltf"
+            }
+        },
+        {
+            "name": "tree",
+            "id": 162,
+            "Transform": {
+                "parent": 0,
+                "position": [ 85.953, -5, -4.673 ],
+                "rotation": [ 0, 244, 3 ],
+                "size": [ 1.82, 7.2, 1.82 ]
+            },
+            "Mesh": {
+                "model_name": "realistic/dead_quiver_trunk/trunk_dark.gltf"
+            }
+        },
+        {
+            "name": "tree",
+            "id": 163,
+            "Transform": {
+                "parent": 0,
+                "position": [ 87.649, -5, -3.212 ],
+                "rotation": [ 0, 349, 1 ],
+                "size": [ 2.66, 7.2, 2.66 ]
+            },
+            "Mesh": {
+                "model_name": "realistic/dead_quiver_trunk/trunk_dark.gltf"
+            }
+        },
+        {
+            "name": "tree",
+            "id": 164,
+            "Transform": {
+                "parent": 0,
+                "position": [ 89.587, -5, -4.75 ],
+                "rotation": [ 0, 96, -4 ],
+                "size": [ 1.74, 7.2, 1.74 ]
+            },
+            "Mesh": {
+                "model_name": "realistic/dead_quiver_trunk/trunk_dark.gltf"
+            }
+        },
+        {
+            "name": "tree",
+            "id": 165,
+            "Transform": {
+                "parent": 0,
+                "position": [ 91.747, -5, -5.323 ],
+                "rotation": [ 0, 331, 1 ],
+                "size": [ 2.76, 7.2, 2.76 ]
+            },
+            "Mesh": {
+                "model_name": "realistic/dead_quiver_trunk/trunk_dark.gltf"
+            }
+        },
+        {
+            "name": "tree",
+            "id": 166,
+            "Transform": {
+                "parent": 0,
+                "position": [ 94.107, -5, -4.415 ],
+                "rotation": [ 0, 130, 4 ],
+                "size": [ 1.55, 7.2, 1.55 ]
+            },
+            "Mesh": {
+                "model_name": "realistic/dead_quiver_trunk/trunk_dark.gltf"
+            }
+        },
+        {
+            "name": "tree",
+            "id": 167,
+            "Transform": {
+                "parent": 0,
+                "position": [ 96.88, -5, -5.486 ],
+                "rotation": [ 0, 244, 5 ],
+                "size": [ 2.43, 7.2, 2.43 ]
+            },
+            "Mesh": {
+                "model_name": "realistic/dead_quiver_trunk/trunk_dark.gltf"
+            }
+        },
+        {
+            "name": "moonlight",
+            "id": 168,
+            "Transform": {
+                "parent": 0,
+                "position": [ -1.0, 6.5, 5 ],
+                "rotation": [ 0, 0, 0 ],
+                "size": [ 1, 1, 1 ]
+            },
+            "PointLight": {
+                "color": [ 130, 160, 255 ],
+                "intensity": 0.6,
+                "range": 22
+            }
+        },
+        {
+            "name": "moonlight",
+            "id": 169,
+            "Transform": {
+                "parent": 0,
+                "position": [ 8.2, 6.5, 5 ],
+                "rotation": [ 0, 0, 0 ],
+                "size": [ 1, 1, 1 ]
+            },
+            "PointLight": {
+                "color": [ 130, 160, 255 ],
+                "intensity": 0.6,
+                "range": 22
+            }
+        },
+        {
+            "name": "moonlight",
+            "id": 170,
+            "Transform": {
+                "parent": 0,
+                "position": [ 17.4, 6.5, 5 ],
+                "rotation": [ 0, 0, 0 ],
+                "size": [ 1, 1, 1 ]
+            },
+            "PointLight": {
+                "color": [ 130, 160, 255 ],
+                "intensity": 0.6,
+                "range": 22
+            }
+        },
+        {
+            "name": "moonlight",
+            "id": 171,
+            "Transform": {
+                "parent": 0,
+                "position": [ 26.6, 6.5, 5 ],
+                "rotation": [ 0, 0, 0 ],
+                "size": [ 1, 1, 1 ]
+            },
+            "PointLight": {
+                "color": [ 130, 160, 255 ],
+                "intensity": 0.6,
+                "range": 22
+            }
+        },
+        {
+            "name": "moonlight",
+            "id": 172,
+            "Transform": {
+                "parent": 0,
+                "position": [ 35.8, 6.5, 5 ],
+                "rotation": [ 0, 0, 0 ],
+                "size": [ 1, 1, 1 ]
+            },
+            "PointLight": {
+                "color": [ 130, 160, 255 ],
+                "intensity": 0.6,
+                "range": 22
+            }
+        },
+        {
+            "name": "moonlight",
+            "id": 173,
+            "Transform": {
+                "parent": 0,
+                "position": [ 45.0, 6.5, 5 ],
+                "rotation": [ 0, 0, 0 ],
+                "size": [ 1, 1, 1 ]
+            },
+            "PointLight": {
+                "color": [ 130, 160, 255 ],
+                "intensity": 0.6,
+                "range": 22
+            }
+        },
+        {
+            "name": "moonlight",
+            "id": 174,
+            "Transform": {
+                "parent": 0,
+                "position": [ 54.2, 6.5, 5 ],
+                "rotation": [ 0, 0, 0 ],
+                "size": [ 1, 1, 1 ]
+            },
+            "PointLight": {
+                "color": [ 130, 160, 255 ],
+                "intensity": 0.6,
+                "range": 22
+            }
+        },
+        {
+            "name": "moonlight",
+            "id": 175,
+            "Transform": {
+                "parent": 0,
+                "position": [ 63.4, 6.5, 5 ],
+                "rotation": [ 0, 0, 0 ],
+                "size": [ 1, 1, 1 ]
+            },
+            "PointLight": {
+                "color": [ 130, 160, 255 ],
+                "intensity": 0.6,
+                "range": 22
+            }
+        },
+        {
+            "name": "moonlight",
+            "id": 176,
+            "Transform": {
+                "parent": 0,
+                "position": [ 72.6, 6.5, 5 ],
+                "rotation": [ 0, 0, 0 ],
+                "size": [ 1, 1, 1 ]
+            },
+            "PointLight": {
+                "color": [ 130, 160, 255 ],
+                "intensity": 0.6,
+                "range": 22
+            }
+        },
+        {
+            "name": "moonlight",
+            "id": 177,
+            "Transform": {
+                "parent": 0,
+                "position": [ 81.8, 6.5, 5 ],
+                "rotation": [ 0, 0, 0 ],
+                "size": [ 1, 1, 1 ]
+            },
+            "PointLight": {
+                "color": [ 130, 160, 255 ],
+                "intensity": 0.6,
+                "range": 22
+            }
+        },
+        {
+            "name": "moonlight",
+            "id": 178,
+            "Transform": {
+                "parent": 0,
+                "position": [ 91.0, 6.5, 5 ],
+                "rotation": [ 0, 0, 0 ],
+                "size": [ 1, 1, 1 ]
+            },
+            "PointLight": {
+                "color": [ 130, 160, 255 ],
+                "intensity": 0.6,
+                "range": 22
+            }
+        }
+    ]
+}
