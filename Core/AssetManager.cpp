@@ -415,7 +415,7 @@ static Model* loadGLTF(const std::string& filePath) {
 
 					float w = glm::dot(
 						glm::cross(vertices[i].normal, T), tangentData[i].bitangent
-					) < 0.0f ? -1.0f : 1.0f;
+					) < 0.0f ? 1.0f : -1.0f;
 					
 					vertices[i].tangent = glm::vec4(T, w);
 				}
